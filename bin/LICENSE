@@ -1,0 +1,65 @@
+REMINISCOR PROPRIETARY SOFTWARE LICENSE
+Version 1.0, 28 November 2026
+
+Copyright (c) 2026 Reminiscor. All rights reserved.
+
+In this License, "Licensor" means Reminiscor, the copyright holder named above.
+
+1. Software. "Software" means the reminiscor-director program in executable
+   form, including updates and accompanying documentation, provided by
+   Licensor. It does not include the skill files in the same repository,
+   which are licensed separately under the Apache License 2.0.
+
+2. Authorized Users. "Authorized User" means a person or organization that has
+   a written agreement with Licensor permitting use of the Software (including
+   an employment, contractor, services or user agreement), for as long as that
+   agreement is in force.
+
+2a. Public Availability. Licensor makes the Software publicly downloadable for
+    the convenience of Authorized Users. Obtaining a copy of the Software does
+    not grant any license. Anyone who is not an Authorized User may not install
+    or use the Software.
+
+3. License Grant. Subject to this License and to the Authorized User's written
+   agreement, Licensor grants each Authorized User a non-exclusive,
+   non-transferable, non-sublicensable, revocable license to install and use
+   the Software for the purposes permitted by that agreement.
+
+4. Restrictions. You may not:
+   (a) distribute, sell, rent, sublicense or otherwise make the Software
+       available to others, except by pointing them to Licensor's official
+       download location;
+   (b) modify the Software or create derivative works of it;
+   (c) decompile or disassemble the Software, except to the extent applicable
+       law expressly permits this despite this limitation;
+   (d) circumvent any license key, account check or activation mechanism;
+   (e) remove or alter copyright or license notices.
+
+5. Accounts and Keys. Use of the Software may require a personal key or
+   account issued by Licensor. Keys are personal and must not be shared.
+   Licensor may at any time introduce license keys, online activation or a
+   license server, and may revoke keys.
+
+6. Ownership; Outputs. Licensor retains all rights in the Software. Rights in
+   materials produced with the Software are governed by the Authorized User's
+   written agreement with Licensor.
+
+7. Termination. This License terminates automatically when the written
+   agreement ends or if you breach this License. You must then stop using the
+   Software and delete all copies.
+
+8. No Warranty; Liability. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY
+   OF ANY KIND. TO THE MAXIMUM EXTENT PERMITTED BY LAW, LICENSOR IS NOT LIABLE
+   FOR ANY INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES.
+
+9. Third-Party Components. Third-party components are licensed under their own
+   terms, listed in THIRD_PARTY_NOTICES.txt
+   (`reminiscor-director --third-party-licenses`).
+
+10. Precedence. If this License conflicts with the Authorized User's signed
+    agreement with Licensor, the signed agreement prevails.
+
+11. Assignment. Licensor may assign this License and all rights in the
+    Software to a company established by Licensor, which then becomes Licensor.
+
+Contact: partners@reminiscor.com

@@ -55,6 +55,12 @@ Outside Claude Code the skill itself is updated by pulling the clone:
 git -C ~/.local/share/reminiscor-skills pull
 ```
 
-## Licence
+## License
 
-To be decided. The program's source is not in this repo.
+Skills: Apache-2.0. The reminiscor-director CLI is proprietary. You may use it
+only if you have a written agreement with Reminiscor (employment, contractor or
+user agreement). See [bin/LICENSE](bin/LICENSE) and [LICENSE.md](LICENSE.md).
+
+The program asks you to accept its license on first use: the agent shows you
+its gist and, on your yes, accepts it for you. The program's source is not in
+this repo.
