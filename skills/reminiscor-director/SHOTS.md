@@ -93,6 +93,8 @@ Refs: `frame:<shot>/<panel>` is the current frame (refused on an empty panel and
 
 A take is one video generation in the shot, made from the whole storyboard, a few frames, one frame, or none. Propose the mode, name it on the Run card, and write the prompt by [`PROMPT-RULES.md`](PROMPT-RULES.md) and its playbook section.
 
+**Room to breathe**: Seedance 2.5 morphs when a take packs more than 2–3 beats into 5 s. When the shot's part asks for more action than its length holds, propose a longer take to cut the part from, or splitting the shot in two, before writing the prompt.
+
 Where a beat needs no motion, a **still take** (one panel held, with an optional zoom or pan, made by the app for free) can stay in the output: [`RENDER.md`](RENDER.md) § 0.
 
 | The take is made from… | Mode | Workflow and inputs |
@@ -112,10 +114,13 @@ Where a beat needs no motion, a **still take** (one panel held, with an optional
 {"kind": "take", "shot": 2, "mode": "reference",
  "prompt": "@Image 1 is a reference for the opening beat: the racketeers' staging at the door, the police room and the drawing. @Image 2 is a reference for … Follow the beats in this order. …",
  "inputs": {"PARM_IMG_0": ["frame:2/1", "frame:2/3", "asset:sharikov/sheet", "asset:police_room_wide/plate"]},
- "settings": {"duration": 6, "sound": true}}
+ "settings": {"duration": 6, "sound": true},
+ "beats": [{"beat": "the racketeers come in"}, {"beat": "camera pans to the desk"},
+           {"beat": "the envelope lands on the desk"}]}
 ```
 
 - `settings`: `duration` in whole seconds, 4–30; `sound` true or false. Ratio and resolution come from the project; a take may set its own `resolution` (480p, 720p, 1080p).
+- `beats`: every beat of the take, with its `stage` when it has stages, for the density check ([`PROMPT-RULES.md`](PROMPT-RULES.md) § Stages and time).
 - A first-last frame take carries only frames, so list its characters in `"subjects": ["sharikov"]` for the description check ([`PROMPT-RULES.md`](PROMPT-RULES.md)).
 - Inputs keyed by loader title, in slot order: a list on `PARM_IMG_0` numbers `@Image 1, 2, …` in that order.
 - **Split by job, not by length**: physics and performance, action and dialogue, or a beat that needs room go in separate takes, even when they would fit in one. Over 15 s, `price` warns; takes are short.

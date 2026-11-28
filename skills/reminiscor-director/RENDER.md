@@ -94,10 +94,10 @@ Takes carry their own diegetic sound with `NO BGM`; music comes only from tracks
 **The AI caption.** The watermark is the logo, and under it, if the project has one, a small "made with AI" caption. A new project has none. Before a project's first final (`renders <p>` lists no final yet), ask the creator whether to add it, and in which words: `cz` and `en` are the stock ones, any other language takes the creator's own words (offer a short line in that language and let them change it). Store a yes; a no needs nothing. Later finals don't ask again:
 
 ```bash
-reminiscor-director project ai-caption <p> en              # or cz, or "сделано с ИИ", or off
+reminiscor-director project ai-caption <p> en              # or cz, or "сделано с ИИ", "made with ❤️ and AI", or off
 ```
 
-`status` shows it as `ai_caption` (null: off). The creator can change it at any time; it applies to finals rendered after the change, so render the final again for the film to show it.
+Emoji are drawn in colour. A character neither of the watermark's fonts has is refused with its name: offer the words without it. `status` shows it as `ai_caption` (null: off). The creator can change it at any time; it applies to finals rendered after the change, so render the final again for the film to show it.
 
 **The watermark's colour.** White by default. On a light film the white logo and caption can't be seen: when the creator asks, or a final's corners are light, offer black, and set it on a yes. Back to white the same way; render the final again for the film to show it. `status` shows it as `watermark_color`:
 

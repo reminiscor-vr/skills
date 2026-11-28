@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7 — 2026-11-28
+
+- Emoji in the "made with AI" words under the logo are drawn in colour ("made with ❤️ and AI"), no longer as a box. A character the watermark can't draw at all is refused when you set the words, with its name.
+- The Run card now warns when a Seedance 2.5 take packs too much into its length (more than about 3 actions in 5 seconds, or several stages in a short take), the main cause of morphing: Claude suggests a longer take to cut from, merging actions, or Seedance 2.5 Flash for a short shot. It is a warning only, and you can still run the take.
+
 ## 0.1.6 — 2026-11-28
 
 - Final renders work again: the watermark's logo and the font of titles, captions and the watermark were missing from the program, so every final with a watermark failed with "No such file or directory".

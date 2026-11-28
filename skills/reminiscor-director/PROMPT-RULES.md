@@ -37,6 +37,7 @@ The rules marked ✓ are counted by `price`, which names the rule in each findin
 
 - Every stage carries one primary change and ends in a visible end state; with panels as references, the stages follow the panels' order. With keyframes or a last frame, the last one is the end state. `[stage-end-state]`
 - ✓ Stage time ranges (`[Stage 1] 0-3 seconds`) start at 0, run consecutively and end at the take's length `[time-ranges]`. Write any other duration as one number ("holds for 2 seconds"), since every `A-B seconds` reads as a range.
+- ✓ On Seedance 2.5 a take breathes: at most 3 beats per 5 s (each stage in its own range), stages of 2 s or more, at most one stage per 5 s, and a take of 8 s or less is one stage without time ranges `[density]`. List the take's beats in the spec's `beats`, one per subject action, camera move or cut, with its `stage` when the take has stages; mark a fast animal action (a run, a leap, a catch, a toy in the teeth) `"fast": true`, which counts double. `price` names the stage that is too busy, and warns over the other limits and when `beats` is missing; fix it by a longer take cut in the output, merging actions into one, or Seedance 2.5 Flash for a short shot. Swap and edit move as their source and are exempt.
 - ✓ A `[Maintain Consistency]` block when the take has two or more stages or two or more characters `[maintain-consistency]`. Consistency across takes comes from descriptions, sheets and plates.
 
 **Words**
