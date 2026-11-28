@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.8 — 2026-11-28
+
+- The director now has a license: it is Reminiscor's proprietary program, for people with a written agreement with Reminiscor. The first time you use it after this update, Claude shows you the gist of the license and asks you to accept it; on your yes it accepts it for you and carries on. Claude can show the full text, and the list of open-source parts the program contains, any time.
+
 ## 0.1.7 — 2026-11-28
 
 - Emoji in the "made with AI" words under the logo are drawn in colour ("made with ❤️ and AI"), no longer as a box. A character the watermark can't draw at all is refused when you set the words, with its name.

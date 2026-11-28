@@ -2,6 +2,8 @@
 name: reminiscor-director
 description: Make a film with Seedance 2.5 from a creator's story and files, as a project in the reminiscor-director program on this machine: a script, then shots storyboarded and generated as takes, then a timeline rendered into the film. Use when the creator wants a film made from a story, wants a project's script, shots, takes or render continued or changed, or wants the director set up, started, checked or updated.
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/reminiscor-director *)
+license: Apache-2.0
+compatibility: Requires the proprietary reminiscor-director CLI (see bin/LICENSE). Use of the CLI requires a written agreement with Reminiscor.
 ---
 
 # Seedance director
@@ -29,6 +31,16 @@ The first call downloads the program and runs `setup`, which installs ComfyUI, t
 | `node add|list|remove` | the creator's own ComfyUI node packs ([`WORKFLOWS.md`](WORKFLOWS.md) § Node packs) |
 | `project <action> …` | everything on a project: the rest of this skill |
 
+### The license
+
+The program is proprietary: only people with a written agreement with Reminiscor (employment, contractor or user agreement) may use it. Until the creator accepts its license, every command but `setup` refuses with **exit 3** and a message naming `eula.txt` in the data folder. Then:
+
+1. Tell the creator in two or three plain sentences, in their language: the director is Reminiscor's proprietary program; they may use it only with a written agreement with Reminiscor; using it means accepting its license, which Reminiscor's people have through their contract. Offer the full text (`reminiscor-director --license`) and, when they ask, show it.
+2. Ask whether they have such an agreement and accept the license, with the buttons `Accept` and `Not now`. Never decide this for them and never accept on your own.
+3. Only on their yes, run `reminiscor-director --accept-license`, which writes `eula.txt` for them, then run the refused command again. On no, stop and say the director can't run without it.
+
+A new version of the license asks again, the same way. `reminiscor-director --third-party-licenses` lists the open-source parts the program contains.
+
 ### Commands without a prompt
 
 A permission prompt before every command wears the creator out and guards nothing: the Run card and `--priced` guard the money (§ Run cards and asking). In Claude Code this skill's `allowed-tools` lets its commands run without a prompt only in the turn that loads it; later turns ask again unless the agent has an allow rule.
@@ -48,7 +60,7 @@ On Windows the paths start at `%USERPROFILE%`, a rule for the `.cmd` names `remi
 
 1. Run `reminiscor-director update --check`. It installs nothing: it prints `... is the latest`, or the installed version, the latest, and the changelog sections in between.
 2. When there is a newer version, show it as a card in the creator's language: the two versions and what is new, then the same box as a Run card (§ Run cards and asking) with the buttons `Update` and `Not now`.
-3. Only on `Update`, run `reminiscor-director update`. It stops what runs, installs the new program, runs `setup` (it adds only what changed) and starts what was running again. The creator's projects and media stay.
+3. Only on `Update`, run `reminiscor-director update`. It stops what runs, installs the new program, runs `setup` (it adds only what changed) and starts what was running again. The creator's projects and media stay. When it ends saying the license is not accepted (a new license version, or the first program that has one), follow § The license, then run `reminiscor-director start`.
 
 ## Setup check
 
@@ -75,6 +87,7 @@ Every action on a project is `reminiscor-director project <action> …`: JSON on
 - **Run each command alone**, exactly as `"<base directory>/scripts/reminiscor-director" project …`, with no `cd`, env prefix or pipe in front, in the Bash tool (or the `.cmd` in the agent's shell, § The program) and with forward slashes on Windows too. Whether the agent asks before each command is the creator's setting, not a safeguard (§ Commands without a prompt): nothing but you and the Run card stands between a spec and the creator's money (§ Run cards and asking).
 - **The creator sees results, not commands.** In a creator's session run as few commands as you can: no exploring, no helper scripts, what you need read from one command's output. When a command fails, fix the cause and run it once more; if it still fails, say what is wrong in one plain sentence. Never talk to the creator about commands, files, ids or JSON. If they complain about seeing commands, point them to "Transcript view" → "Normal" in the session's title-bar menu; don't switch it yourself.
 - **Files you write** (script, facts, parts, panel lists, generation specs, timelines) go in a short work folder, `$TMPDIR/<project>/`, so commands stay short (on Windows in `%TEMP%`, written as `C:/…`). Name specs by run (`run7.json`) and the rest for what they hold (`shot2-part.md`). Pass their paths.
+- **Exit 3**: the license is not accepted (§ The license).
 - **Exit 2**: the app isn't running. Run `reminiscor-director start` (it starts ComfyUI and the app, about a minute the first time) and retry; when it fails, read the log it names and say in one sentence what is wrong. **Exit 1**: the app refused; the JSON names the field and the allowed values. Fix it and retry.
 - **To look at a result yourself**, fetch it from the app: `curl -s <app>/projects/media/<name> -o <work>/<name>`, then open it. `<name>` is an output's `<sha256>.<ext>` (`outputs` in `jobs`); `<app>` is the start of any `page` URL. Never read the database or the media folder directly.
 
