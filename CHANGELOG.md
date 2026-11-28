@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.9 — 2026-11-28
+
+- The project and shot pages now update by themselves as Claude saves the script, facts, subjects, assets, takes and renders, and only the part that changed is redrawn: you keep your place on the page, an open picture or video in the viewer, and a video you are playing. Before, a page could stay stale or reload itself every half minute.
+
 ## 0.1.8 — 2026-11-28
 
 - The director now has a license: it is Reminiscor's proprietary program, for people with a written agreement with Reminiscor. The first time you use it after this update, Claude shows you the gist of the license and asks you to accept it; on your yes it accepts it for you and carries on. Claude can show the full text, and the list of open-source parts the program contains, any time.
