@@ -160,7 +160,7 @@ Takes, grids, frames, sheets, plates and music tracks all go the same way:
 
 In one message:
 
-1. One line per item: what it is and what it costs (`Shot 3 storyboard, ~$0.06`), in plain words, with no workflow ids, versions or refs; a take's line names its resolution when it isn't the project's. `≈` or `~` when `estimate` is true; `price unknown` with the partner nodes from `cost.basis` when `usd` is null. For a batch, then the total (`+ N unknown` when `unknown` lists items). Then `project so far:` (`spend.usd`).
+1. One line per item: what it is and what it costs (`Shot 3 storyboard, ~$0.06`), in plain words, with no workflow ids, versions or refs; a take's line names its resolution when it isn't the project's. `≈` or `~` when `estimate` is true; `price unknown` with the partner nodes from `cost.basis` when `usd` is null. For a batch, then the total (`+ N unknown` when `unknown` lists items). Then `project so far:` (`spend.usd`, `+ N priced unknown` when `spend.unknown` lists runs: never count them as $0).
 2. What else the creator must know: **NEW WORKFLOW** on an item listed in `new_workflow`; "again after g41, which may have been charged" on a run again after such a failure; a style reference attached ("+ style ref manga_page@1").
 3. For each item, the **recap**, in the creator's language, from `price`'s `recap` and your own lines:
    - **References**: one line each from `recap.references`: the name and what it is used for, shortened ("winter side plate v3: the place and the camera, kept exactly"). A reference with no `use` has no role yet: fix the prompt first.

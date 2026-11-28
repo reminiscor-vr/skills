@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.10 — 2026-11-28
+
+- Partner nodes priced by the second, such as the Flux and Clarity video upscalers, now show a price on the Run card (rate × the clip's seconds) instead of "price unknown". A run whose price can't be known is no longer counted as $0 in your spend: the project list, project and shot pages and Claude's summaries show it apart, as "+ 1 priced unknown".
+
 ## 0.1.9 — 2026-11-28
 
 - The project and shot pages now update by themselves as Claude saves the script, facts, subjects, assets, takes and renders, and only the part that changed is redrawn: you keep your place on the page, an open picture or video in the viewer, and a video you are playing. Before, a page could stay stale or reload itself every half minute.
