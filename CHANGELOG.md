@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.11 — 2026-11-28
+
+- Music tracks: a track prompt longer than the music model takes (1000 characters) is now caught on the Run card, before anything runs. A track the model turns down for its prompt's length, or another check of its own before it starts, no longer counts toward your spend or shows as "may have been charged". Claude can now read back the prompt and length of a track that worked, to make the next one in the same style.
+
 ## 0.1.10 — 2026-11-28
 
 - Partner nodes priced by the second, such as the Flux and Clarity video upscalers, now show a price on the Run card (rate × the clip's seconds) instead of "price unknown". A run whose price can't be known is no longer counted as $0 in your spend: the project list, project and shot pages and Claude's summaries show it apart, as "+ 1 priced unknown".

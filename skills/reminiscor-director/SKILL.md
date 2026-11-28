@@ -198,7 +198,7 @@ There is no budget: no limit, no warning. The figures are there so the creator a
 
 A failed run is never run again by itself, with asking off too: tell the creator the error and what it may have cost, and run it again only when they say so, on a new card.
 
-`jobs` shows `failure` (`before` or `after` the partner accepted it), `refused` and `cost.may_be_charged`.
+`jobs` shows `failure` (`before` or `after` the partner accepted it), `refused` and `cost.may_be_charged`; `jobs <p> ID…` also shows each one's `prompt`, `inputs` and `settings`, so a track or sheet that worked can be the model for the next.
 
 - **Before** (ComfyUI unreachable, validation, the partner's rate limit): $0. Nothing runs again by itself.
 - **After** (timeout, provider error mid-run): counted at its estimate and may have been charged. The new card says so.

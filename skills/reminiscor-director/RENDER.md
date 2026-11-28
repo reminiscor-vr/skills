@@ -83,7 +83,7 @@ Previews skip the watermark, and title cards with no shot after them; the final 
 
 - A creator's music file: `reminiscor-director project add <p> <file> --name poryadok --role audio`, then `"asset": "poryadok"`.
 - A source video's own sound ("keep the sound of my clip under it"): the video asset itself as the track's `asset`, with no ffmpeg by hand. `from_s` is the second of the file its sound starts at, for a film that uses only part of the clip (it works for music files too). For a continuous original sound set `fade_in_s` and `fade_out_s` to 0.
-- Generated music: a `track` generation on a Run card ([`SKILL.md`](SKILL.md) § Every generation): `{"kind": "track", "asset": "chase_theme", "prompt": "…", "settings": {"duration": 40}}` (`gen_music.v1`). The track lands as the asset's next version.
+- Generated music: a `track` generation on a Run card ([`SKILL.md`](SKILL.md) § Every generation): `{"kind": "track", "asset": "chase_theme", "prompt": "…", "settings": {"duration": 40}}` (`gen_music.v1`). Its prompt takes at most 1000 characters (`price` fails a longer one, `[prompt-length]`). The track lands as the asset's next version.
 
 Takes carry their own diegetic sound with `NO BGM`; music comes only from tracks.
 
