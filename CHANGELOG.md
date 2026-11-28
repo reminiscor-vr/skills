@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6 — 2026-11-28
+
+- Final renders work again: the watermark's logo and the font of titles, captions and the watermark were missing from the program, so every final with a watermark failed with "No such file or directory".
+
 ## 0.1.5 — 2026-11-28
 
 - The watermark can be black: for a light film the white logo and words can't be seen, so ask Claude to make the project's watermark black (or white again) and render the final again. It stays white unless you change it.
