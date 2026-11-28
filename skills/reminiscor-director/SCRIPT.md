@@ -164,7 +164,7 @@ A **plate** is one camera angle of a place, empty of characters, at the project'
  "inputs": {"PARM_IMG_0": ["asset:police_room/photo"]}}
 ```
 
-Every frame in that angle is then an edit of its plate. A top-down map, if you need one, is derived from the plates, never invented beside them.
+Every frame in that angle is then an edit of its plate. So is a **variant** of the place (another season, time of day or weather): a plate whose `@Image 1` is the approved plate, "keep every tree, path and the camera; change only the season", so frames and takes line up across variants. Before a take's card, check in `recap.references` that it uses the newest approved variant: a take from an older plate is a wasted run. A top-down map, if you need one, is derived from the plates, never invented beside them.
 
 There is no separate approval: sheets and plates show on the project page and in the storyboards that use them. Pick which sheet or plate a shot uses from context; the creator steps in when they want ("use the other police room").
 

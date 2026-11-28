@@ -89,12 +89,26 @@ Takes carry their own diegetic sound with `NO BGM`; music comes only from tracks
 
 ## 3. Final
 
-"Render final" is the end; there is no separate sign-off.
+"Render final" is the end; there is no separate sign-off. Once the creator accepts the film, your work on it is done: further checks and renders wait for them to ask.
+
+**The AI caption.** The watermark is the logo, and under it, if the project has one, a small "made with AI" caption. A new project has none. Before a project's first final (`renders <p>` lists no final yet), ask the creator whether to add it, and in which words: `cz` and `en` are the stock ones, any other language takes the creator's own words (offer a short line in that language and let them change it). Store a yes; a no needs nothing. Later finals don't ask again:
+
+```bash
+reminiscor-director project ai-caption <p> en              # or cz, or "сделано с ИИ", or off
+```
+
+`status` shows it as `ai_caption` (null: off). The creator can change it at any time; it applies to finals rendered after the change, so render the final again for the film to show it.
+
+**The watermark's colour.** White by default. On a light film the white logo and caption can't be seen: when the creator asks, or a final's corners are light, offer black, and set it on a yes. Back to white the same way; render the final again for the film to show it. `status` shows it as `watermark_color`:
+
+```bash
+reminiscor-director project watermark-color <p> dark       # black; light for white
+```
 
 ```bash
 reminiscor-director project render <p> --final
 ```
 
-The final is at the project's resolution (short side at least 1080, 24 fps) with every effect on the list, title cards and watermark included. Give the creator the film's path and the page.
+The final is at the project's resolution (short side at least 1080, 24 fps) with every effect on the list, title cards and watermark (with the AI caption, if on) included. Give the creator the film's path and the page.
 
 `reminiscor-director project renders <p>` lists renders; `renders <p> r7` shows one with its ffmpeg command. A failed render's `error` holds ffmpeg's last lines: fix the timeline or an output and render again.

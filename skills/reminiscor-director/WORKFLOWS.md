@@ -28,7 +28,7 @@ reminiscor-director node list                                            # setup
 reminiscor-director node remove <name>
 ```
 
-`add` fetches it, installs its Python requirements into ComfyUI's environment and pins the commit. ComfyUI loads it after a restart: `reminiscor-director stop`, then `start` (it says when one is needed). Check the node classes in `/object_info` afterwards, and tell the creator which pack was added and why. A node the creator wants made from scratch is written as a pack of its own in that folder; one that proves useful to everyone goes to `reminiscor-vr/comfy-nodes` in a PR, which the dev reviews.
+`add` fetches it, installs its Python requirements into ComfyUI's environment and pins the commit. ComfyUI loads it after a restart: `reminiscor-director stop`, then `start` (it says when one is needed). Check the node classes in `/object_info` afterwards, and tell the creator which pack was added and why. A node the creator wants made from scratch is written as a pack of its own in that folder; read [`NODES.md`](NODES.md) before writing any node. One that proves useful to everyone goes to `reminiscor-vr/comfy-nodes` in a PR, which the dev reviews.
 
 ## "Add it to the library"
 

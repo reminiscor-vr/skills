@@ -123,6 +123,8 @@ Where a beat needs no motion, a **still take** (one panel held, with an optional
 - **Panels are references by default**: they give a take its look, place, staging and order. Keyframes only when the creator asks for them. The wording of both is in [`PROMPT-RULES.md`](PROMPT-RULES.md) § Frames in a take.
 - **One panel per place**: when several panels show the same view of a place, pass the one that shows it best and describe the other beats in words. Each panel draws the clouds, steps and furniture anew, so two of one view pull the background apart.
 - **The creator's words carry over**: how they asked for images to be used ("references only", "panel 1 is the first frame") holds for every later take of the shot until they say otherwise. Write it in the shot's notes when they say it, and read the notes before each take's spec.
+- **A background that must hold as one piece**: `reference` with the place's plate and the character's sheet and no frame has held best so far; the background stays whole and the subject starts in frame.
+- **Test cheap first**: a motion that is new and hard to get (a lick on the lens, a dog shaking itself off) is tuned on 4 s takes, and its look on frames, each on its own card, before the full-length take.
 - Panels as references and first-last frame are both little tried on our films. Write in the shot's notes which held better.
 
 **After each take**: look through the whole of it, the background as well as the subject: what stands in each place keeps its shape, count and position from start to end, with no crossfade or redraw between beats. Say what you found, and that the background holds only after looking at it; then show the take with the shot page. When the creator names a defect, find what caused it and change that (the stage's wording, a guard from [`SLOP-RISKS.md`](SLOP-RISKS.md), a frame, a reference, the mode), then make the next take on a new card. The same defect twice: change the approach and say so.
@@ -145,7 +147,7 @@ The file becomes a standalone `source` asset (`cut@1`; an asset ref like `asset:
 
 ## 5. Output
 
-The creator picks; you may propose. Their words map to items:
+The creator picks; you may propose. Propose **tight** cuts: in on the action, not its wind-up, and out once its end state reads. Their words map to items:
 
 | The creator says | Items |
 |---|---|

@@ -21,6 +21,9 @@ For each shot, check its beats against the catalogue below before writing its fi
 | Screen direction flipping between panels or shots (who is left, which way the car drives) | Write it into the fixed facts per scene ("the racketeers stay screen left, facing right") and into every prompt of that scene |
 | A trait added mid-film (a scar, a hat, a torn coat) missing from earlier shots | Add it to the fixed facts and the reference description, then list the earlier shots whose frames and takes lack it, and ask whether to redo them |
 | A prop changing between panels (a different envelope, phone or car) | One reference description per prop, word for word in every panel; a prop that recurs gets a sheet |
+| Trees in wind: frozen still, all moving as one gust, the wrong branches (willow on birches) | Wind as gusts that differ in strength and timing from tree to tree, with no "gentle" or "soft" (they freeze the trees); name each tree's species ("birches", not "trees") |
+| Nature that looks generated: cotton-ball snow, frost on every twig, identical trees | The creator's own photos of such a place as texture references ("for the snow and bark only; none of their content"); ask for them when a plate or take looks generated |
+| A motion words can't hold (a dog shaking itself off) | A photo or clip of that motion as a reference for the motion only; ask the creator for one |
 | A mirrored frame flipping only part of the picture | A flip moves everything on screen: characters, props, text, light and screen direction; flip the whole frame or none of it |
 
 ## Working rules

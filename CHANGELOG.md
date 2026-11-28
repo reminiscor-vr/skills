@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5 — 2026-11-28
+
+- The watermark can be black: for a light film the white logo and words can't be seen, so ask Claude to make the project's watermark black (or white again) and render the final again. It stays white unless you change it.
+- The small "made with AI" words under the logo are now a setting of each project, off for a new one. Before your first final Claude asks whether you want them, and in which language: Czech and English have stock words, and for any other language (Russian, for one) you choose the words. Change them any time and render the final again. Projects made before keep their words.
+- ComfyUI is updated to v0.46.4, with the newest Seedance, GPT Image and Sonilo nodes: the next `setup` reinstalls ComfyUI's packages, which takes a few minutes. Your models, inputs and node packs stay. The Run card prices music at Sonilo's new rate (about $0.19 a minute, was $0.15).
+- Prices on the Run card now always come from ComfyUI's own price formulas, the ones ComfyUI shows on each node: Kling 4.0, Nano Banana, Seedance 2.5 Flash and 4k and every other partner node are priced, instead of showing $0 or 'price unknown'. A Seedance take with reference videos, and an edit, is priced by the seconds of its reference videos as well as its own (≈), close to what Seedance charges, not the upper end ComfyUI shows. When ComfyUI isn't running, the price shows as unknown.
+
 ## 0.1.4 — 2026-11-27
 
 - The director runs on Windows x64 and Linux x64 as well as the Mac: the plugin downloads the program for your system, and setup installs ComfyUI with the CUDA torch when there is an NVIDIA GPU, else the CPU one.

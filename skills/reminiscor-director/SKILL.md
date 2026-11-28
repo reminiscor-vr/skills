@@ -88,7 +88,7 @@ reminiscor-director project status <p>
 
 It lists script and facts versions, subjects and assets, shots with their bins and outputs, generations waiting or running, spend so far, ask rules, workflows, the timeline and the last renders. Read the current script and facts with `reminiscor-director project script <p>` and `facts <p>` before changing either. Don't know the id? `reminiscor-director project list`.
 
-A new story is a new project: `reminiscor-director project new "<title>"` (`--ratio`, `--resolution`, `--lang`; defaults 16:9, 480p, cz). Pick the ratio from the story and the creator's files, and say which. When the creator changes their mind about the ratio before anything is generated, change it in place, never with a second project: `reminiscor-director project ratio <p> 9:16`. Once the project has a grid, frame, sheet, plate or take the app refuses: say that a new project is the way, and ask. The resolution changes at any time (`reminiscor-director project resolution <p> 720p`): new takes use it, the ones there stay as they are.
+A new story is a new project: `reminiscor-director project new "<title>"` (`--ratio`, `--resolution`, `--ai-caption`, `--watermark-color`; defaults 16:9, 480p, no AI caption, a white watermark). Pick the ratio from the story and the creator's files, and say which. When the creator changes their mind about the ratio before anything is generated, change it in place, never with a second project: `reminiscor-director project ratio <p> 9:16`. Once the project has a grid, frame, sheet, plate or take the app refuses: say that a new project is the way, and ask. The resolution changes at any time (`reminiscor-director project resolution <p> 720p`): new takes use it, the ones there stay as they are.
 
 **Split screen**: right after `project new`, and on every resume, open the project page (`page` in `status`) in the browser pane, so the creator watches the work land beside the chat. When you work on a shot, navigate that tab to the shot's page, and back to the project page when you leave it. Keep a second tab on ComfyUI (http://127.0.0.1:8190) beside it. Open a preview or a single file in a tab of its own, never by navigating the project tab away.
 
@@ -105,6 +105,8 @@ rough story ─▶ script + fixed facts ◀── the creator corrects it by cha
 
 The rhythm is **generate → edit → regenerate**. The creator looks at a result and says what is wrong; you change the beat, prompt, reference or mode that caused it and generate that one piece again. Re-run an unchanged prompt only for a technical failure (an API error, a timeout), never for a defect. When the same defect comes back, change the approach (another mode, a split, a take from a frame) and say so.
 
+**"I don't see it"** about something in a result (the watermark, a prop) means it can't be seen: look at the result yourself (§ `project`), find why, and make it visible. Remove it only when the creator asks for that.
+
 The creator's words map to the files below. Read the file before you act on its part:
 
 | The creator… | Read |
@@ -112,7 +114,7 @@ The creator's words map to the files below. Read the file before you act on its 
 | tells a story, hands over files, corrects the script or facts | [`SCRIPT.md`](SCRIPT.md) |
 | wants a part worked on: storyboard, frames, takes, the shot's output; a shot duplicated or redone | [`SHOTS.md`](SHOTS.md) |
 | wants the film assembled, reordered, cut, scored, captioned, previewed or rendered final; an animatic from the storyboards | [`RENDER.md`](RENDER.md) |
-| needs something no library workflow does, or says "add it to the library" | [`WORKFLOWS.md`](WORKFLOWS.md) |
+| needs something no library workflow does, wants a custom ComfyUI node, or says "add it to the library" | [`WORKFLOWS.md`](WORKFLOWS.md) |
 
 Before writing any prompt (frame, grid, take, sheet, plate), read, in this order, and where two disagree the later wins:
 
