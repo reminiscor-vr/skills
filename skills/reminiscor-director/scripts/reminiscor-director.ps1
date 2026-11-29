@@ -8,7 +8,7 @@
 #
 # It does what the bash script does, into the same folders, so either can be
 # used on the same machine: the program from this repo's Releases (checked
-# against SHA256SUMS) into %LOCALAPPDATA%\reminiscor-director-program, $Version
+# against SHA256SUMS) into %USERPROFILE%\reminiscor-director\program, $Version
 # below as the lowest version this plugin works with. Every install stops what
 # the old program runs, runs `setup` and starts it again. The data folder is
 # the program's own, elsewhere, and is never touched here.
@@ -34,7 +34,12 @@ function Log([string]$Text) { [Console]::Error.WriteLine("==> $Text") }
 function Die([string]$Text) { throw (New-Object System.InvalidOperationException($Text)) }
 
 $System = 'windows-x64'
-$Base = (First-Set $env:REMINISCOR_DIRECTOR_PROGRAM (Join-Path (First-Set $env:LOCALAPPDATA "$env:USERPROFILE\AppData\Local") 'reminiscor-director-program')).TrimEnd('\', '/')
+# Not AppData: Claude Desktop (MSIX) keeps what its children write there to
+# itself, apart from a terminal's view. A program installed there before
+# stays where it is.
+$OldBase = Join-Path (First-Set $env:LOCALAPPDATA "$env:USERPROFILE\AppData\Local") 'reminiscor-director-program'
+$NewBase = Join-Path $env:USERPROFILE 'reminiscor-director\program'
+$Base = (First-Set $env:REMINISCOR_DIRECTOR_PROGRAM $(if (Test-Path -LiteralPath "$OldBase\current") { $OldBase } else { $NewBase })).TrimEnd('\', '/')
 $Releases = First-Set $env:REMINISCOR_DIRECTOR_RELEASES "https://github.com/$Repo/releases/download"
 $ChangelogUrl = First-Set $env:REMINISCOR_DIRECTOR_CHANGELOG "https://raw.githubusercontent.com/$Repo/main/CHANGELOG.md"
 $Self = "$PSScriptRoot\reminiscor-director.cmd"
