@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.16 — 2026-11-29
+
+- **Canvas: double-clicking the timeline's player opens the render you picked.** It used to open the newest render whatever was chosen under "renders". A render of one shot is now marked "shot N" in that list.
+
 ## 0.1.15 — 2026-11-29
 
 - **Videos and sounds are recognised on a computer without its own ffmpeg.** Adding an .mp4 take, an .m4a or any other video or sound was refused as "not an image, video or audio file", because the director looked for ffmpeg elsewhere instead of the one setup installed. It now uses setup's own; if it is ever missing, the message says so. An .m4a is kept as an .m4a.

@@ -235,6 +235,37 @@ A failed run is never run again by itself, with asking off too: tell the creator
 
 When a run fails oddly or a result is wrong in a way its prompt doesn't explain, say so plainly to the creator and describe the symptom before changing the approach.
 
+## Bug report
+
+When the creator asks for a bug report ("make a bug report", "баг-репорт", "write it up for the dev"), give them one fenced code block, tagged `text`, that they paste to the developer as it is: nothing they need to edit, nothing outside it they need to copy. The report is about what went wrong in this chat, or what they name; ask only when you can't tell which problem they mean.
+
+Gather it yourself, with as few commands as § `project` allows: `reminiscor-director update --check` for the installed version (when it fails offline, write `unknown`), `status` for what runs, `project status <p>` and `jobs <p> ID…` for the records involved, and the last lines of the log a failing `start` or `setup` named. Then write, in the creator's language with the film terms and the program's own words (errors, fields, commands) in English as they came:
+
+```text
+Bug: <one line: what is wrong>
+
+Version: <installed version> · <system: macOS / Windows / Linux> · <agent: Claude Code desktop / CLI, Codex, …>
+Project: <id> "<title>" · <where: shot 3, take:3/2, g41, the Canvas, setup …>
+
+What happened:
+<what the creator did or asked, and what came back, in a few lines>
+
+Expected:
+<what should have happened>
+
+Steps:
+1. <the commands or Canvas actions that led to it, in order>
+2. …
+
+Error:
+<the exact error text, exit code, failure / refused fields from jobs, the log lines: copied, not retold>
+
+Notes:
+<what you already tried and what it changed; whether it repeats; the cost if a paid run failed>
+```
+
+Leave out a line you have nothing for rather than filling it with guesses, and mark what you infer as a guess. Never put in it the Comfy API key, any other key or token, or the creator's media (pictures, video, sound, a script's full text): name a file by its ref and size instead. Paths into the user's home folder become `~/…`.
+
 ## Discarding and deleting
 
 When the creator rejects a result and wants it out of sight ("that's slop, hide it", "get rid of take 2", "drop that grid"), discard it: nothing is deleted, but it leaves the pages and `status`'s lists, and it can't be a new generation's input (`price` FAILs it as `input-discarded`). The creator can also do it with the discard button on the pages.
