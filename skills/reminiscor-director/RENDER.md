@@ -48,7 +48,7 @@ reminiscor-director project timeline <p> --set <work>/timeline.json
 reminiscor-director project render <p> --preview
 ```
 
-`render` waits and prints the film's path and `page` (the project page at that render). Link the page. Done when the creator has the preview.
+`render` waits and prints the film's path and `page`: the Canvas with the timeline card in view, its player on the new render. Open it for the creator (SKILL.md § Pages). Done when the creator has the preview.
 
 ## 2. Adjust, preview again
 
@@ -109,6 +109,6 @@ reminiscor-director project watermark-color <p> dark       # black; light for wh
 reminiscor-director project render <p> --final
 ```
 
-The final is at the project's resolution (short side at least 1080, 24 fps) with every effect on the list, title cards and watermark (with the AI caption, if on) included. Give the creator the film's path and the page.
+The final is at the project's resolution (short side at least 1080, 24 fps) with every effect on the list, title cards and watermark (with the AI caption, if on) included. Give the creator the film's path and open the page (the Canvas on the timeline card).
 
 `reminiscor-director project renders <p>` lists renders; `renders <p> r7` shows one with its ffmpeg command. A failed render's `error` holds ffmpeg's last lines: fix the timeline or an output and render again.

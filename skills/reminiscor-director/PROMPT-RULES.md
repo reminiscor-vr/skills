@@ -28,7 +28,7 @@ The rules marked ✓ are counted by `price`, which names the rule in each findin
 - **What keeps its shape**: name the things a place must hold through the take in `[Maintain Consistency]`: "the clouds, the ring and the five lower steps keep their shape, number and position". `[keeps-its-shape]`
 - **A first or last frame**, when the take starts or ends on a frame exactly: "@Image 1 is the first frame. It defines the opening composition, subject position, pose, prop state, scene and camera direction." The last frame likewise. `[first-last-frame-roles]`
 - **Keyframes**, only when the creator asks: open with "Use @Image 1 through @Image N as keyframes in this order", then the key state each one represents. Keyframes fix stage order and key states, not every frame between them. `[keyframes]`
-- Frames come first in slot order, then sheets, plates and photos. Each supplementary reference names the one attribute it supplies; with a first frame it also repeats "Do not change the first-frame composition defined by @Image 1". `[slot-order]`
+- Frames come first in slot order, then sheets, plates and references. Each supplementary reference names the one attribute it supplies; with a first frame it also repeats "Do not change the first-frame composition defined by @Image 1". `[slot-order]`
 - A first-last frame take describes one continuous action: "The video begins naturally from the first frame and reaches the last frame after the continuous action." `[continuous-action]`
 - A panel's frame is a grid crop until it is fixed, drawn in the film's Look: a take uses it like any frame. Fix a defect in it by a frame edit ([`SHOTS.md`](SHOTS.md) § 3) before a take uses it. `[panel-frame]`
 - Takes inherit from the storyboard's frames: order, staging, place and the Look. `[inherit-storyboard]`
@@ -47,7 +47,7 @@ The rules marked ✓ are counted by `price`, which names the rule in each findin
 - Ratio and resolution come from the project, never the prompt. `[ratio-from-project]`
 - ✓ Each take rule (a line of the fixed facts' `## Every take`) appears word for word in every take prompt `[take-rule]`. After the take, watch the result for it.
 - The Look is in every prompt in its own words: its style, not a copy of the whole section `[look]`.
-- Every prompt respects the fixed facts: positions, wardrobe, counts, world rules. `[fixed-facts]`
+- Every prompt respects the fixed facts: positions, counts, world rules; how a subject looks comes from its reference description, not the facts. `[fixed-facts]`
 - No director's or film's name for a style: describe its visible traits. `[no-style-names]`
 
 **Sound**

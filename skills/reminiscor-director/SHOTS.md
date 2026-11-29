@@ -100,11 +100,11 @@ Where a beat needs no motion, a **still take** (one panel held, with an optional
 | The take is made from… | Mode | Workflow and inputs |
 |---|---|---|
 | a start frame and an end frame of one continuous motion (the car chase) | `first-last frame` | `seedance_flf`: `PARM_FIRST_FRAME`, `PARM_LAST_FRAME`; nothing else |
-| frames across jump cuts, or frames that need sheets and plates alongside | `reference` | `seedance_ref`: `PARM_IMG_0` frames first in story order, one per place, then sheets, plates, photos |
+| frames across jump cuts, or frames that need sheets and plates alongside | `reference` | `seedance_ref`: `PARM_IMG_0` frames first in story order, one per place, then sheets, plates, references |
 | one frame | `first-last frame` with only `PARM_FIRST_FRAME`, or `reference` with "@Image 1 is the first frame" | as above |
 | the whole storyboard | `reference` | `seedance_ref`: `PARM_IMG_0` the frames in panel order, one per place (no ref names a whole grid; its panels go in as `panel:` refs if no frames exist yet) |
-| **explicitly** asked: frames as keyframes | `reference`, frames as keyframes | `seedance_ref`: `PARM_IMG_0` the frames in order, then sheets, plates, photos; the Run card says "keyframes" |
-| sheets, plates and photos, no frames | `reference` | `seedance_ref` |
+| **explicitly** asked: frames as keyframes | `reference`, frames as keyframes | `seedance_ref`: `PARM_IMG_0` the frames in order, then sheets, plates, references; the Run card says "keyframes" |
+| sheets, plates and references, no frames | `reference` | `seedance_ref` |
 | a description only | `text` | `seedance_t2v`, no inputs |
 | a creator's video whose subject is **swapped**, keeping its performance | `swap` | `seedance_ref`: `PARM_VIDEO_0` the source, length = the source's |
 | **explicitly** asked: a scoped change inside a video | `edit` | `seedance_ref`: the source; keeps its length |
@@ -149,6 +149,12 @@ reminiscor-director project take add <p> 3 ~/Downloads/cut.mp4 [--name cut] [--o
 ```
 
 The file becomes a standalone `source` asset (`cut@1`; an asset ref like `asset:cut@1` is used as it is) and the shot's next take, done, marked "added" on the page and in `status`. It may be any length; a video off the project's ratio is refused, naming both sizes. Add `--output` only when the creator says it is the shot's output; ask which shot when it isn't clear. A corrected cut is `take add` again: the asset's next version and a new take. An added take can't be run again (`--again`) or restored from (`shot restore`): nothing ran. A project workflow that calls no partner (a local edit) has no take-length limit at `price`.
+
+When the video stands for a Prompt (a take made by hand from it, or a mock while testing), name it, so the Canvas draws the arrow from the Prompt and the Prompt moves into the shot:
+
+```bash
+reminiscor-director project take add <p> 3 ~/Downloads/cut.mp4 --prompt prompt:s3-sniff
+```
 
 ## 5. Output
 

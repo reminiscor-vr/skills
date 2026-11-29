@@ -16,10 +16,10 @@ For each shot, check its beats against the catalogue below before writing its fi
 | Vehicle physics; the order of vehicles in a chase | Name which car leads in every stage; wheels on the road; a turn with its lean and slide |
 | Characters without a sheet drifting between shots | Give every recurring character a sheet ([`SCRIPT.md`](SCRIPT.md) § 6) |
 | Facial beats overdone into a mask (fangs, glow, snarl) | 2–4 small visible cues ("ears flatten, eyes narrow, lips stay closed"), never the emotion's name |
-| Missing wardrobe (the lawman without trousers) | Wardrobe from the fixed facts, whole, in every prompt the character is in |
+| Missing wardrobe (the lawman without trousers) | What the character wears in its reference description, whole, in every prompt the character is in |
 | "More natural" (no target) | A physical picture of the movement: what travels through the body, which way, how fast |
 | Screen direction flipping between panels or shots (who is left, which way the car drives) | Write it into the fixed facts per scene ("the racketeers stay screen left, facing right") and into every prompt of that scene |
-| A trait added mid-film (a scar, a hat, a torn coat) missing from earlier shots | Add it to the fixed facts and the reference description, then list the earlier shots whose frames and takes lack it, and ask whether to redo them |
+| A trait added mid-film (a scar, a hat, a torn coat) missing from earlier shots | Add it to the reference description (not the fixed facts), then list the earlier shots whose frames and takes lack it, and ask whether to redo them |
 | A prop changing between panels (a different envelope, phone or car) | One reference description per prop, word for word in every panel; a prop that recurs gets a sheet |
 | Trees in wind: frozen still, all moving as one gust, the wrong branches (willow on birches) | Wind as gusts that differ in strength and timing from tree to tree, with no "gentle" or "soft" (they freeze the trees); name each tree's species ("birches", not "trees") |
 | Nature that looks generated: cotton-ball snow, frost on every twig, identical trees | The creator's own photos of such a place as texture references ("for the snow and bark only; none of their content"); ask for them when a plate or take looks generated |
