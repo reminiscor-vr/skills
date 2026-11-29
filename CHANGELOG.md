@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.14 — 2026-11-29
+
+- **No git needed, on any system.** Setup now fetches the Higgsfield prompt skill the director's prompts lean on by itself, at the version it pins, so a computer without git no longer stops at "git is not recognized".
+- **Setup works in Claude Desktop on Windows.** It failed while installing ComfyUI's Python packages, because Windows hides what Claude Desktop writes into AppData from everything else. A new install on Windows now goes to `reminiscor-director` in your user folder; an install that already works stays where it is.
+- When setup fails it no longer blames the network or the disk by guessing: it points to the error above it, and the license reminder shows only after a setup that worked.
+
+- The plugin installs on Windows again: the program's license moved out of the plugin's `bin` folder, which stopped the install there.
+
 ## 0.1.13 — 2026-11-29
 
 - **A custom sheet prompt can be a prompt card.** Claude saves it as a prompt and the sheet runs that card's text, linked to it: the Run card names the prompt and version, and the Canvas draws an arrow from it to the sheet. Before, the sheet would have been sent the card's name instead of its text. A sheet run with its prompt written out in full is now linked to the prompt with that text, or saved as a new one; sheets already made that way are linked the next time the director starts.

@@ -18,7 +18,7 @@ One chat per project. Long chats get summarized, so the project's saved state is
 
 ## The program
 
-The director is the `reminiscor-director` program on this machine: a local app (pages and an API on http://127.0.0.1:8765), its own ComfyUI (http://127.0.0.1:8190) and a data folder with the creator's projects. In this skill, `reminiscor-director` means the script in this skill's base directory: run it by its full path, quoted, as `"<base directory>/scripts/reminiscor-director" <command>`. It runs on a Mac (Apple Silicon), Linux x64 and Windows x64. On Windows it needs bash (Git Bash, as Claude Code has); where the agent's shell is PowerShell or cmd, run `"<base directory>/scripts/reminiscor-director.cmd" <command>` instead, the same in every other way, and read `reminiscor-director.cmd` for `reminiscor-director` in the rules below.
+The director is the `reminiscor-director` program on this machine: a local app (pages and an API on http://127.0.0.1:8765), its own ComfyUI (http://127.0.0.1:8190) and a data folder with the creator's projects. In this skill, `reminiscor-director` means the script in this skill's base directory: run it by its full path, quoted, as `"<base directory>/scripts/reminiscor-director" <command>`. It runs on a Mac (Apple Silicon), Linux x64 and Windows x64, and needs no git anywhere. On Windows the script runs in Git Bash where there is one; where the agent's shell is PowerShell or cmd, run `"<base directory>/scripts/reminiscor-director.cmd" <command>` instead, the same in every other way, and read `reminiscor-director.cmd` for `reminiscor-director` in the rules below.
 
 The first call downloads the program and runs `setup`, which installs ComfyUI, torch and ffmpeg: several minutes and a few GB, so run it in the background and tell the creator. Later calls start at once.
 
@@ -26,7 +26,7 @@ The first call downloads the program and runs `setup`, which installs ComfyUI, t
 |---|---|
 | `setup` | installs or checks everything; safe to run again |
 | `start` | starts ComfyUI and the app (`stop` stops them) |
-| `status` | what runs and where, the data folder |
+| `status` | what runs and where, the data folder, the prompt skill (`prompts`) |
 | `ping` | runs one free workflow: the check that everything works |
 | `node add|list|remove` | the creator's own ComfyUI node packs ([`WORKFLOWS.md`](WORKFLOWS.md) § Node packs) |
 | `project <action> …` | everything on a project: the rest of this skill |
@@ -64,21 +64,7 @@ On Windows the paths start at `%USERPROFILE%`, a rule for the `.cmd` names `remi
 
 ## Setup check
 
-Prompts lean on the Higgsfield prompt skill, pinned:
-
-```bash
-git -C ~/.claude/skills/higgsfield rev-parse HEAD
-```
-
-Continue only when this prints `6a6a5dd105d285782dd6992692be4d8b3825ca13`. On an error or any other commit, stop and give the creator these commands. Run the first only when the folder is missing:
-
-```bash
-git clone https://github.com/reminiscor-vr/higgsfield-ai-prompt-skill ~/.claude/skills/higgsfield
-```
-
-```bash
-git -C ~/.claude/skills/higgsfield checkout 6a6a5dd105d285782dd6992692be4d8b3825ca13
-```
+Prompts lean on the Higgsfield prompt skill, which `setup` installs at the commit the program pins, in the data folder. `reminiscor-director status` prints its folder on the `prompts` line: that folder is `<prompt skill>` below. When the line says `missing`, run `reminiscor-director setup` (it fetches only what is missing) and read `status` again. Never install it yourself or with git, and don't use another copy (`~/.claude/skills/higgsfield` from before, or the synced `anthropic-skills:higgsfield-seedance-2-5`): only the pinned one matches these rules.
 
 ## `project`
 
@@ -163,7 +149,7 @@ The creator's words map to the files below. Read the file before you act on its 
 
 Before writing any prompt (frame, grid, take, sheet, plate), read, in this order, and where two disagree the later wins:
 
-1. `~/.claude/skills/higgsfield/skills/higgsfield-seedance-2-5/SKILL.md`, its `MODE-PLAYBOOKS.md` (the sections the take needs), and `VFX-PIPELINE.md` Stages 4–5;
+1. `<prompt skill>/skills/higgsfield-seedance-2-5/SKILL.md` (§ Setup check), its `MODE-PLAYBOOKS.md` (the sections the take needs), and `VFX-PIPELINE.md` Stages 4–5;
 2. [`SEEDANCE-OVERRIDES.md`](SEEDANCE-OVERRIDES.md): where our ComfyUI nodes and this workflow differ from Higgsfield;
 3. [`PROMPT-RULES.md`](PROMPT-RULES.md): the bar every prompt clears;
 4. [`SLOP-RISKS.md`](SLOP-RISKS.md): what to guard against in each shot, quietly.

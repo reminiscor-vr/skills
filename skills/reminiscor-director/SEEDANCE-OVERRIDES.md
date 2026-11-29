@@ -37,4 +37,4 @@ Use its Seedance 2.5 prompt craft and nothing else. These parts describe Higgsfi
 - its memory and ledger;
 - its `workspace/` deliverables: our deliverable is the project.
 
-Read the pinned copy at `~/.claude/skills/higgsfield`. The synced `anthropic-skills:higgsfield-seedance-2-5` is a stale, partial copy of it.
+Read the pinned copy `setup` installed: the folder on the `prompts` line of `reminiscor-director status` ([`SKILL.md`](SKILL.md) § Setup check). The synced `anthropic-skills:higgsfield-seedance-2-5` is a stale, partial copy of it.
