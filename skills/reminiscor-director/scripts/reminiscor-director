@@ -41,7 +41,10 @@ case "$(uname -s)-$(uname -m)" in
         base="${XDG_DATA_HOME:-$HOME/.local/share}/reminiscor-director-program" ;;
     MINGW*-x86_64 | MSYS*-x86_64 | CYGWIN*-x86_64)
         system=windows-x64
-        base="$(cygpath -u "${LOCALAPPDATA:-$USERPROFILE/AppData/Local}")/reminiscor-director-program" ;;
+        # Not AppData (Claude Desktop, an MSIX app, keeps what its children
+        # write there to itself); a program installed there before stays.
+        base="$(cygpath -u "${LOCALAPPDATA:-$USERPROFILE/AppData/Local}")/reminiscor-director-program"
+        [ -f "$base/current" ] || base="$(cygpath -u "$USERPROFILE")/reminiscor-director/program" ;;
     *) die "unsupported system: $(uname -s)-$(uname -m) (Mac Apple Silicon, Linux x64 or Windows x64)" ;;
 esac
 ext=tar.gz exe=reminiscor-director
