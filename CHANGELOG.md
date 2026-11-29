@@ -2,7 +2,7 @@
 
 ## 0.1.13 — 2026-11-29
 
-No notable changes.
+- **A custom sheet prompt can be a prompt card.** Claude saves it as a prompt and the sheet runs that card's text, linked to it: the Run card names the prompt and version, and the Canvas draws an arrow from it to the sheet. Before, the sheet would have been sent the card's name instead of its text. A sheet run with its prompt written out in full is now linked to the prompt with that text, or saved as a new one; sheets already made that way are linked the next time the director starts.
 
 ## 0.1.12 — 2026-11-29
 
