@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.15 — 2026-11-29
+
+- **Videos and sounds are recognised on a computer without its own ffmpeg.** Adding an .mp4 take, an .m4a or any other video or sound was refused as "not an image, video or audio file", because the director looked for ffmpeg elsewhere instead of the one setup installed. It now uses setup's own; if it is ever missing, the message says so. An .m4a is kept as an .m4a.
+- On Windows, text with symbols such as → or in Cyrillic no longer breaks or garbles the director's replies.
+
 ## 0.1.14 — 2026-11-29
 
 - **No git needed, on any system.** Setup now fetches the Higgsfield prompt skill the director's prompts lean on by itself, at the version it pins, so a computer without git no longer stops at "git is not recognized".
