@@ -2,9 +2,9 @@
 
 Skill files, scripts and documentation in this repository are licensed under
 the Apache License 2.0 (see [LICENSE-APACHE](LICENSE-APACHE) and [NOTICE](NOTICE)),
-EXCEPT the compiled reminiscor-director binaries in `bin/` and on the
+EXCEPT the compiled reminiscor-director binaries on the
 [Releases](https://github.com/reminiscor-vr/skills/releases) page. Those
-binaries are proprietary and licensed only under [bin/LICENSE](bin/LICENSE).
+binaries are proprietary and licensed only under [LICENSE-PROGRAM](LICENSE-PROGRAM).
 The Apache License does not apply to them.
 
 The third-party components the binaries contain are listed, with their

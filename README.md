@@ -59,7 +59,7 @@ git -C ~/.local/share/reminiscor-skills pull
 
 Skills: Apache-2.0. The reminiscor-director CLI is proprietary. You may use it
 only if you have a written agreement with Reminiscor (employment, contractor or
-user agreement). See [bin/LICENSE](bin/LICENSE) and [LICENSE.md](LICENSE.md).
+user agreement). See [LICENSE-PROGRAM](LICENSE-PROGRAM) and [LICENSE.md](LICENSE.md).
 
 The program asks you to accept its license on first use: the agent shows you
 its gist and, on your yes, accepts it for you. The program's source is not in
