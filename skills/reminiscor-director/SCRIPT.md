@@ -193,6 +193,6 @@ Settings for sheets, plates and frames: `{"quality": "low" | "medium" | "high"}`
 - **The character speaks** in the script: add a second face close-up with the mouth open mid-word.
 - **The creator asks** for something the template can't hold: a pose, an outfit, only the head.
 
-Then copy the template from `prompt_as_sent`, change only that, keep its `Style:` line, and send it through the settings: `prompt_turnaround_value` for `turnaround_generic`, `prompt_sheet_value` for `sheet_from_text` (keeping `[SUBJECT]`, where the description goes). Say "custom sheet prompt" on the Run card.
+Then copy the template from `prompt_as_sent`, change only that, keep its `Style:` line, save it as a Prompt (`project prompt new <project> <name> --file …`), and name it in the settings: `{"prompt_turnaround_value": "prompt:<name>"}` for `turnaround_generic`, `prompt_sheet_value` for `sheet_from_text` (keeping `[SUBJECT]`, where the description goes). The run is linked to that version and the Run card's `prompt` names it, with `setting`; a change to the card means pricing again. Text written straight into the setting is linked too, to a Prompt with exactly that text or a new `sheet-p<k>`. Say "custom sheet prompt" on the Run card.
 
 Price it again and check that `prompt_as_sent.text` reads as you meant.

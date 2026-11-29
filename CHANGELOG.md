@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.13 — 2026-11-29
+
+No notable changes.
+
 ## 0.1.12 — 2026-11-29
 
 - The **Canvas**: a new view of a project, beside the project page (switch with *Canvas* / *Page view*). Everything in the project is a card on one surface you pan and zoom: the script and facts, subjects and assets, each shot as a frame with its storyboard, prompts, takes and output, and the timeline with all its renders. Move cards and they stay where you put them. Drag slowly to stretch a shot, yank a card to pull it out; group cards (G), collapse frames, colour them (C), arrange a messy area (L). Right-click or Tab opens a menu for what's under the mouse: put a take in a shot's output, use it in another shot, pick which version of a frame is shown, make an empty prompt for Claude to fill, discard and restore. Paste or drop pictures, videos, sound and text files straight onto it. Videos show a still until you press play.
