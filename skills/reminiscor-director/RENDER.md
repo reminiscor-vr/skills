@@ -118,4 +118,4 @@ reminiscor-director project fps <p> 25                     # or 24, 30, 29.97, s
 reminiscor-director project render <p> --final --fps 30    # this render only
 ```
 
-`reminiscor-director project renders <p>` lists renders; `renders <p> r7` shows one with its ffmpeg command. A failed render's `error` holds ffmpeg's last lines: fix the timeline or an output and render again.
+`reminiscor-director project renders <p>` lists renders; `renders <p> r7` shows one with its ffmpeg command. `renders <p> r7 --desktop` copies its film to the creator's Desktop as `<project>_<shots>_<lang>_<id>.mp4` (the Canvas's timeline card has the same button): do it when the creator wants the film as a file. A failed render's `error` holds ffmpeg's last lines: fix the timeline or an output and render again.

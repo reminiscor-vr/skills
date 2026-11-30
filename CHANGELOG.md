@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.19 — 2026-11-30
+
+- **Canvas: save a render to the Desktop.** On the timeline card, pick a render and press ⤓ to Desktop: the film is copied there with a name that says what it is, like `video_vlada_1_German_Shepherd_cz_r9.mp4` (project, shots, caption language, render). A preview, twins, a resolution below 1080p or a ratio other than 16:9 are added to the name; a file already there is never overwritten. Claude can do the same with `project renders <p> r9 --desktop`.
+
 ## 0.1.18 — 2026-11-30
 
 - **The film keeps its takes' frame rate.** The final (and the preview) was always 24 fps, so 30 fps takes lost every fifth frame and runs and pans stuttered. A render now plays at the rate of its clips (the rate that plays longest, when they differ). Set another for the project with `project fps <p> 25`, or for one render with `render --final --fps 30`; `renders` shows each render's rate.
