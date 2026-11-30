@@ -105,10 +105,13 @@ function Get-Program([string]$V) {
     }
 }
 
-# Run a program command, its output shown; its exit code.
+# Run a program command, its output shown on stderr (as the bash script's
+# >&2); its exit code. Both streams through one writer, line by line: with
+# stdout through PowerShell and stderr straight out, an agent that reads both
+# got them out of order, a line run into the next.
 function Invoke-Program([string]$Exe, [string[]]$Arguments) {
     $ErrorActionPreference = 'Continue'
-    & $Exe @Arguments | Out-Host
+    & $Exe @Arguments 2>&1 | ForEach-Object { [Console]::Error.WriteLine("$_") }
     return $LASTEXITCODE
 }
 
@@ -192,6 +195,8 @@ try {
     if (-not $current -or (Test-Older $current $Version)) {
         Install-Version $Version
         $current = $Version
+        # Installing ran setup: when that is what was asked, it is done.
+        if ($args.Count -eq 1 -and $args[0] -eq 'setup') { exit 0 }
     }
     $ErrorActionPreference = 'Continue'
     [string[]]$rest = $args
