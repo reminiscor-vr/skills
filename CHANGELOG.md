@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.17 — 2026-11-30
+
+- **Canvas: a shot's title no longer shows through a card lying on top of it.** When the timeline or another card outside any shot sat over a shot, the shot's title was drawn across its video; the card now covers it.
+
 ## 0.1.16 — 2026-11-29
 
 - **Canvas: double-clicking the timeline's player opens the render you picked.** It used to open the newest render whatever was chosen under "renders". A render of one shot is now marked "shot N" in that list.
