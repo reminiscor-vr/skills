@@ -4,6 +4,8 @@ The creator says it in plain words: "let's assemble the film", "let's render". "
 
 **Don't rebuild or show the whole cut unasked.** When a shot gets an output, add it to the saved timeline quietly (an entry in its place by the script) and say so in one line; render a preview only when the creator asks, or a one-shot preview (`--shot N`) for the shot you worked on.
 
+**Render whenever the creator asks.** It costs nothing. Never skip or refuse a render on your own reading of the timeline: it plays each shot's output as it is now, so the film changes when an output does, though the timeline itself didn't. Only the program knows: `status` and `timeline` print `same as render r3 (final)` or `changed since render r3 (final): shot 1's output, audio track music`, and `render` prints `the same film as r3` when nothing the film is made from changed. Say that in one line when the program prints it, never as a reason not to render.
+
 ## 0. A free animatic first
 
 When every shot has its storyboard and no take is paid for yet, offer an **animatic** once: each shot's panels as still takes, assembled into a preview, to check pacing, voice-over and music before any money is spent. It costs nothing. If the creator says no, go to the takes ([`SHOTS.md`](SHOTS.md) § 4).
@@ -152,4 +154,4 @@ reminiscor-director project fps <p> 25                     # or 24, 30, 29.97, s
 reminiscor-director project render <p> --final --fps 30    # this render only
 ```
 
-`reminiscor-director project renders <p>` lists renders; `renders <p> r7` shows one with its ffmpeg command. `renders <p> r7 --save DIR` copies its film into the folder `DIR` as `<project>.<shots>.<lang>.007.mp4` (with `.480p` and such after the number when it departs from the usual), the name the download button on the Canvas's timeline player gives it too: do it when the creator wants the film as a file in a folder they name. A failed render's `error` holds ffmpeg's last lines: fix the timeline or an output and render again.
+`reminiscor-director project renders <p>` lists renders; `renders <p> r7` shows one with its ffmpeg command. `renders <p> r7 --save DIR` copies its film into the folder `DIR` as `<project>.<shots>.<lang>.007.mp4` (with `.480p` and such after the number when it departs from the usual), the name the save button on the Canvas's timeline player gives it too (it opens the app's own Save window, where the creator picks the folder): do it when the creator wants the film as a file in a folder they name. A failed render's `error` holds ffmpeg's last lines: fix the timeline or an output and render again.

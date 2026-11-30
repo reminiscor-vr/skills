@@ -29,6 +29,7 @@ The first call downloads the program and runs `setup`, which installs ComfyUI, t
 | `status` | what runs and where, the data folder, the prompt skill (`prompts`) |
 | `ping` | runs one free workflow: the check that everything works |
 | `node add|list|remove` | the creator's own ComfyUI node packs ([`WORKFLOWS.md`](WORKFLOWS.md) § Node packs) |
+| `theme list|show|set|add|check|remove` | the pages' look, for every project (§ The pages' look) |
 | `project <action> …` | everything on a project: the rest of this skill |
 
 ### The license
@@ -85,7 +86,7 @@ At the start of every session, and whenever you are unsure what exists:
 reminiscor-director project status <p>
 ```
 
-It lists script and facts versions, subjects and assets, Prompts, shots with their bins and outputs, generations waiting or running, spend so far, ask rules, workflows, the timeline, the last renders, and `names`: every name the creator gave, with its ref. Read the current script and facts with `reminiscor-director project script <p>` and `facts <p>` before changing either. Don't know the id? `reminiscor-director project list`.
+It lists script and facts versions, subjects and assets, Prompts, shots with their bins and outputs, generations waiting or running, spend so far, ask rules, workflows, the timeline, the last renders and whether the film changed since the last one (`since`), and `names`: every name the creator gave, with its ref. Read the current script and facts with `reminiscor-director project script <p>` and `facts <p>` before changing either. Don't know the id? `reminiscor-director project list`.
 
 A new story is a new project: `reminiscor-director project new "<title>"` (`--ratio`, `--resolution`, `--ai-caption`, `--watermark-color`, `--fps`; defaults 16:9, 480p, no AI caption, a white watermark, the clips' own frame rate). Pick the ratio from the story and the creator's files, and say which. When the creator changes their mind about the ratio before anything is generated, change it in place, never with a second project: `reminiscor-director project ratio <p> 9:16`. Once the project has a grid, frame, sheet, plate or take the app refuses: say that a new project is the way, and ask. The resolution changes at any time (`reminiscor-director project resolution <p> 720p`): new takes use it, the ones there stay as they are.
 
@@ -128,6 +129,28 @@ reminiscor-director project rename <p> take:2/3 "Hero"     # or frame:2/1, g12, 
 
 and when the name is taken the app numbers it ("Hero 2") and says so: tell the creator. The project itself: `rename <p> project "The Envelope"` changes its title; its id stays. `''` clears a take's, frame's or grid's name. A name never replaces the ref in what you write for yourself (specs, timelines): refs stay put when names change. A spec's `"prompt"` takes only `prompt:<key>`, never a shown name.
 
+When the creator can't find a card on the Canvas, tell them to press ⌘F (Ctrl+F) or / there and type its name, key or ref (`dog_shake`, `take 4`, `s2-p1`): Enter goes to the next card found, selected and in view. F frames what they have selected.
+
+## Showing and arranging on the Canvas
+
+Point the creator at cards with `show`, never with page scripts or clicks in the pane: the open Canvas selects them and frames them.
+
+```bash
+reminiscor-director project show <p> take:2/3 prompt:chase "Hero"   # any ref or name; `shot 2`, timeline
+```
+
+Arrange with these, not by dragging in the pane; each answers in JSON what moved and the frames' boxes (`frames`: x, y, w, h, cards): read that, not a screenshot.
+
+```bash
+reminiscor-director project canvas <p>                    # the layout: cards {ref: x, y, w, h, frame}, frames
+reminiscor-director project canvas <p> tidy [--shot N | --all]   # arrange by links (the creator's Shift+L)
+reminiscor-director project canvas <p> --set lay.json     # part of the layout ('-': stdin): cards, frames {shot:2: {x, y}}, groups, folded, tints
+```
+
+`tidy` puts each shot in order (storyboard, Prompts, takes, output, each take under what it was made from) and a file used in one shot into that shot's frame; with neither flag it arranges the creator's selection, nothing selected: everything. `--set` takes `canvas`'s own JSON, edited: only what differs moves. Both are layout only, never new takes, and the creator undoes either with one ⌘Z.
+
+These need the Canvas open: "no Canvas of <p> is open" means open the link it names (`…/canvas#<ref>` opens on that card) in the pane, then run the command again.
+
 ## The working loop
 
 The steps and their order are in [`LOOP.md`](LOOP.md), which the program reads too: `project status` ends with the next step (`next: …`, and `next` in its JSON), and the Canvas shows it. At the end of a step, name the next one **once**, in one line; don't repeat it until something changed. Asked "what next?", read `LOOP.md` and `status`. The creator says stop: `reminiscor-director project loop <p> off` (no more next steps from you, none on the Canvas; a direct question is still answered).
@@ -146,6 +169,7 @@ The creator's words map to the files below. Read the file before you act on its 
 | wants a part worked on: storyboard, frames, takes, the shot's output; a shot duplicated or redone; their own footage cut, built into shots or a shot's output baked into one video | [`SHOTS.md`](SHOTS.md) |
 | wants the film assembled, reordered, cut, scored, captioned, made quieter or louder, previewed or rendered final; an animatic from the storyboards | [`RENDER.md`](RENDER.md) |
 | needs something no library workflow does, wants a custom ComfyUI node, or says "add it to the library" | [`WORKFLOWS.md`](WORKFLOWS.md) |
+| asks to check continuity, find slop, the cringe or what's wrong (in a frame, a take, a shot, the film) | [`CHECK.md`](CHECK.md) |
 
 Before writing any prompt (frame, grid, take, sheet, plate), read, in this order, and where two disagree the later wins:
 
@@ -300,6 +324,16 @@ It is refused for one not discarded yet, for one a take, frame or other generati
 ## Archive
 
 Only when the creator asks ("put this one away"), and name the project before doing it: `reminiscor-director project archive <p>`; `unarchive <p>` brings it back. An archived project keeps everything and opens by its link, but is off the projects list, and the app refuses to generate or render in it. `reminiscor-director project list --archived` lists them. A project with something running can't be archived yet: say what runs. Projects are never deleted; when the creator asks for that, offer to archive.
+
+## The pages' look
+
+When the creator asks for another look of the pages ("darker", "gothic", "like a film noir", "bigger cards"), change the theme, never the program. A theme is a CSS file laid over the default look, for every project; `theme set`, `add` and `remove` change the open pages at once, without a reload.
+
+1. `reminiscor-director theme list` shows the themes (`default`, the usual look, and the creator's own) and the one in use. When one fits, `theme set <name>` and say so.
+2. Otherwise write one. Read `theme show default` first: it lists every variable the pages use (`:root` for every page, `html.canvas` for the Canvas: its ground, frames, arrows and a `--k-<kind>` header colour per kind of card, with `--k-<kind>-t` its text). Set only the variables you change, plus rules on the pages' elements if the look needs them; scope Canvas-only rules under `html.canvas`, since `.card` also exists on the project and shot pages. A theme without its own `@media (prefers-color-scheme: dark)` block is the same in both schemes, which is right for a dark-only look (add `color-scheme: dark` then).
+3. Save it in a file of your own, then `theme add <name> <file>` (or `-` for stdin; the same name replaces it) and `theme set <name>`. Name it after the look (`noir`), lowercase with hyphens.
+
+A theme loads nothing: no `@import`, no `url()` but `data:`, so fonts are the system's (`Georgia`, `Baskerville`, `Menlo`…; list fallbacks). A picture the creator gives (a wallpaper for the background) goes in as a `data:` URL, base64, the whole theme at most 2 MB: turn a portrait picture to landscape for the Canvas, and shrink it when it is big; never download one from the web for them. A file that breaks that, or doesn't parse, is refused with the reason: fix it and add it again. Text must stay readable: `add` and `check` print a warning for each colour pair that is too faint on its ground (text 4.5:1, the rest 3:1). Fix every warning before you set the theme, unless the creator asked for that faintness. Then say what changed in a line and that `theme set default` brings the usual look back. To change a theme, edit your own copy (`theme show <name>` gives its text) and `theme add` it again under the same name: that checks it, replaces it, and shows it on the open pages when it is the one in use. The exported viewer keeps its own look.
 
 ## Export and import
 

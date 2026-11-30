@@ -1,6 +1,6 @@
 # Slop risks and working rules
 
-For each shot, check its beats against the catalogue below before writing its first frame or take. Write the guard into the frame and take prompts yourself, as a visible end state or a physical description. Tell the creator only about a risk you cannot guard, through the shot's notes ([`SHOTS.md`](SHOTS.md) § 6). Guarding is quiet work: no list of risks in the chat.
+For each shot, check its beats against the catalogue below before writing its first frame or take. Write the guard into the frame and take prompts yourself, as a visible end state or a physical description. Tell the creator only about a risk you cannot guard, through the shot's notes ([`SHOTS.md`](SHOTS.md) § 6). Guarding is quiet work: no list of risks in the chat. When the creator asks what's wrong in a result, the catalogue is one of the lists the check reads ([`CHECK.md`](CHECK.md)).
 
 ## The catalogue
 
