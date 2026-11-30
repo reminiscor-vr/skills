@@ -148,13 +148,27 @@ Then the card, and `gen <p> --again take:2/3 --resolution 1080p --priced <id>`. 
 reminiscor-director project take add <p> 3 ~/Downloads/cut.mp4 [--name cut] [--output]
 ```
 
-The file becomes a standalone `source` asset (`cut@1`; an asset ref like `asset:cut@1` is used as it is) and the shot's next take, done, marked "added" on the page and in `status`. It may be any length; a video off the project's ratio is refused, naming both sizes. Add `--output` only when the creator says it is the shot's output; ask which shot when it isn't clear. A corrected cut is `take add` again: the asset's next version and a new take. An added take can't be run again (`--again`) or restored from (`shot restore`): nothing ran. A project workflow that calls no partner (a local edit) has no take-length limit at `price`.
+The file becomes a standalone `source` asset (`cut@1`, or the `--name`; an asset ref like `asset:cut@1`, or another shot's take like `take:2/3`, is used as it is, and there `--name "Hero run"` names the new take, as `rename` does) and the shot's next take, done, marked "added" on the page and in `status`. It may be any length; a video off the project's ratio is refused, naming both sizes. Add `--output` only when the creator says it is the shot's output; ask which shot when it isn't clear. A corrected cut is `take add` again: the asset's next version and a new take. An added take can't be run again (`--again`) or restored from (`shot restore`): nothing ran. A project workflow that calls no partner (a local edit) has no take-length limit at `price`.
 
 When the video stands for a Prompt (a take made by hand from it, or a mock while testing), name it, so the Canvas draws the arrow from the Prompt and the Prompt moves into the shot:
 
 ```bash
 reminiscor-director project take add <p> 3 ~/Downloads/cut.mp4 --prompt prompt:s3-sniff
 ```
+
+**Source footage** (the creator's own videos, not generated): cut, plan and bake them with the app's ffmpeg; all $0, no Run card.
+
+- **A stretch as its own asset** ("cut 0:12 to 0:15 out of this clip"): `reminiscor-director project cut <p> asset:sunp0002 0:12.0-0:15.5 [8-11 …] [--name N]`. Each stretch is a new asset (`sunp0002-cut`, or `NAME-1`, `NAME-2` for several), stream-copied, so it may start at the keyframe before `in`: when the line says "asked 0:12.0, cut from 0:11.2", tell the creator. Times copy straight off a contact sheet. A file not in the project yet (`~/Downloads/raw.mp4`) can be cut the same way: only the stretches enter the project, never the rest (the case for a clip with a part that must stay out). The source is left as it is; discarding or deleting it is the creator's call.
+- **Shots from a plan of cuts** (footage-only projects: per scene, pieces of source clips timed on the speech): write the plan and run `reminiscor-director project shot cut <p> plan.json`:
+
+  ```json
+  [{"scene": 2, "title": "Almost there", "cuts": [["sunp0002", 0, 4.0], ["sunp0003", 0, 3.5]]}]
+  ```
+
+  A cut may take a fourth element, its volume: dB or `"mute"` (`["sunp0002", 0, 4.0, -6]`); ask before setting a level.
+
+  Each item makes a shot of that title over that scene with that output; each asset becomes a take of it. Running it again with the same titles rebuilds only those outputs; `"shot": N` in place of `title` names a shot. It checks the whole plan first and changes nothing when anything is wrong, listing every error: fix them all and run it again. Pass on the "out … → …, the end" notes.
+- **A shot's output as one video** ("make this one file", a generation input such as a video-to-SFX workflow, which takes one video): `reminiscor-director project shot bake <p> N [--name NAME] [--take]`. A clean `source` asset (`shotN-output`): exact cuts, the takes' size, the output's sound, no watermark, fades or captions. `--take` also puts it in the shot's bin.
 
 ## 5. Output
 
@@ -166,12 +180,19 @@ The creator picks; you may propose. Propose **tight** cuts: in on the action, no
 | "take 2, then the last 2 s of take 1" (take 1 is 6 s) | `2 1[4.0-]` |
 | "cut 4 s from the start of take 3" | `3[4.0-]` |
 | "cut take 4 in half, second half first" | `4[3.0-] 4[-3.0]` |
+| "the middle of take 4 quieter" | `4[-1.5] 4[1.5-3.0,-6dB] 4[3.0-]` |
+| "no sound on the end of take 4" | `4[-3.0] 4[3.0-,mute]` |
+| "take 2 a bit quieter" | `2[,-3dB]` |
 
 ```bash
 reminiscor-director project shot output <p> 2 2 '1[4.0-]'
 ```
 
 In and out points are seconds within the take; a take may appear twice. No items clears it. Choosing the output is the creator's approval of the shot.
+
+An item may be a video asset instead: `asset:sunp0002[0-4.0]` (also `@v`, `[9.5-]`, `[-3.0]`). The shot gets it as an added take when it has none of that version ($0, as `take add`), and reuses it otherwise.
+
+A piece's volume (dB, or `mute`) follows a comma inside its brackets; it plays wherever the shot plays, in its preview and every timeline entry of it. Ask before setting a level, and say it back in plain words ([`RENDER.md`](RENDER.md) § 2, Volume).
 
 The creator may also set it on the shot page: each take card's **Use as output** puts that take in as the whole output, first, or after an item, with in and out points (or "from player"). Read the output from `status --shot N` before you speak of it, and don't ask again for what they set there. Reordering and removing items stay in chat. To watch just this shot's output: `reminiscor-director project render <p> --preview --shot 2`.
 

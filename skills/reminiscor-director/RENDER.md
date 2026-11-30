@@ -64,6 +64,8 @@ Their words map to:
 | "drop the second shot" | `{"shot": 2, "bypass": true}`: it keeps its place and output, the render skips it, its own effects with it |
 | "cut the last 3 s of the chase" | the chase shot's **output** (`shot output`, [`SHOTS.md`](SHOTS.md) § 5), not the timeline |
 | "only the music under the chase" | the entry's `sound`: `alone` (tracks silent under it) or `mute` (its own sound off); `mix` is the default |
+| "the chase a bit quieter", "shot 3 louder" | the entry's `gain_db`: `{"shot": 4, "gain_db": -3}` (§ 2, Volume) |
+| "music down under her line", "quieter music here" | the music track's `volume` points around that moment (§ 2, Volume) |
 | "put «Порядок» from the chase to the end", "music from 0:12 for 40 seconds" | a track (below) |
 | "write STEP 1 · KEY over the second shot", "a caption under the chase" | inside that entry: `{"shot": 2, "effects": [{"caption": {"text": "STEP 1 · KEY", "sub": "…"}}]}`; `sub` (a smaller second line) is optional |
 | "fade between shots 2 and 3" | `{"fade_out": {"seconds": 1}}` on the list right after shot 2, and `{"fade_in": {"seconds": 1}}` inside shot 3's `effects` |
@@ -86,6 +88,32 @@ Previews skip the watermark, and title cards with no shot after them; the final 
 - Generated music: a `track` generation on a Run card ([`SKILL.md`](SKILL.md) § Every generation): `{"kind": "track", "asset": "chase_theme", "prompt": "…", "settings": {"duration": 40}}` (`gen_music.v1`). Its prompt takes at most 1000 characters (`price` fails a longer one, `[prompt-length]`). The track lands as the asset's next version.
 
 Takes carry their own diegetic sound with `NO BGM`; music comes only from tracks.
+
+**Volume.** Three places, from the narrowest:
+
+- **A piece of a shot's output** ("the bark in the middle is too loud", "no sound on the second half"): after a comma in its brackets, `shot output <p> 4 '4[-1.5]' '4[1.5-3.0,-6dB]' '4[3.0-]'`, or `4[3.0-,mute]`, `4[,-3dB]` for a whole take ([`SHOTS.md`](SHOTS.md) § 5). It plays wherever the shot plays; neighbouring pieces at different levels ramp over 0.15 s.
+- **An entry** ("shot 3 quieter"): `{"shot": 3, "gain_db": -3}`, on top of its pieces' own (-6 and -3 make -9).
+- **A track's volume line** ("music down under her line", "quieter here"), as in DaVinci: points `{"at": …, "db": …}`, a straight line in dB between them, the nearest point's level before the first and after the last, on top of `gain_db` and the fades. Down 15 dB under entry 4, a second each way:
+
+  ```json
+  {"asset": "music", "volume": [
+    {"at": {"entry": 4, "edge": "start", "offset_s": -1}, "db": 0},
+    {"at": {"entry": 4, "edge": "start"}, "db": -15},
+    {"at": {"entry": 4, "edge": "end"}, "db": -15},
+    {"at": {"entry": 4, "edge": "end", "offset_s": 1}, "db": 0}]}
+  ```
+
+  Anchor the points to the entry when the moment is a shot, so they move with it; seconds (`{"at": 13.0, …}`) for a moment inside one. A softer ramp is points further apart. There is no automatic duck: you place the points.
+
+Levels are in dB, -60 to +24. Usual steps: -3 "a bit quieter", -6 "quieter", -10 to -15 music under speech, `mute` for none. **Ask before setting levels**: propose them in plain words and set them on the creator's yes. **Say what you set back in plain words**, not JSON: "music down 15 dB from 0:13 to 0:16.5, over a second each way", "shot 3 3 dB quieter", "the bark in shot 4 (1.5 to 3 s) 6 dB down".
+
+To choose numbers, measure first; it changes nothing:
+
+```bash
+reminiscor-director project loudness <p> r7 0-4.0 4.0-9.5     # a render's stretches; also an asset (music), a take (take:2/3)
+```
+
+It prints each stretch's mean and peak (dB below full scale) and the RMS level per second (`null`: silence). Speech or music sits around -20 to -30 mean; a gap of 6 dB is plainly quieter. Compare the stretches, compute the gains, propose them, and after the preview measure again if the creator asks whether it's even.
 
 ## 3. Final
 
@@ -111,6 +139,12 @@ reminiscor-director project render <p> --final
 
 The final is at the project's resolution (short side at least 1080) with every effect on the list, title cards and watermark (with the AI caption, if on) included. Give the creator the film's path and open the page (the Canvas on the timeline card).
 
+**Sources below 1080p.** The final is 1080p or more even when the takes in it were made smaller, so say so: when the takes that play were made below 1080p (the project's `resolution`, or a take's own), pass the lowest of them with `--source-res`. It changes nothing in the film; it marks the name the film is saved under (`….009.480p.mp4`). Takes at 1080p need nothing:
+
+```bash
+reminiscor-director project render <p> --final --source-res 480p
+```
+
 **The frame rate.** A render plays at its clips' own rate (`fps` `source`, the default: the rate that plays longest when the takes differ), so 30 fps takes stay 30 fps. When the creator asks for another (25 for PAL, 24 for a film look), set it for the project, or for one render; `status` shows it as `fps`, each render's record as `timeline.fps`:
 
 ```bash
@@ -118,4 +152,4 @@ reminiscor-director project fps <p> 25                     # or 24, 30, 29.97, s
 reminiscor-director project render <p> --final --fps 30    # this render only
 ```
 
-`reminiscor-director project renders <p>` lists renders; `renders <p> r7` shows one with its ffmpeg command. `renders <p> r7 --desktop` copies its film to the creator's Desktop as `<project>_<shots>_<lang>_<id>.mp4` (the Canvas's timeline card has the same button): do it when the creator wants the film as a file. A failed render's `error` holds ffmpeg's last lines: fix the timeline or an output and render again.
+`reminiscor-director project renders <p>` lists renders; `renders <p> r7` shows one with its ffmpeg command. `renders <p> r7 --save DIR` copies its film into the folder `DIR` as `<project>.<shots>.<lang>.007.mp4` (with `.480p` and such after the number when it departs from the usual), the name the download button on the Canvas's timeline player gives it too: do it when the creator wants the film as a file in a folder they name. A failed render's `error` holds ffmpeg's last lines: fix the timeline or an output and render again.

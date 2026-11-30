@@ -143,8 +143,8 @@ The creator's words map to the files below. Read the file before you act on its 
 | The creator… | Read |
 |---|---|
 | tells a story, hands over files, corrects the script or facts | [`SCRIPT.md`](SCRIPT.md) |
-| wants a part worked on: storyboard, frames, takes, the shot's output; a shot duplicated or redone | [`SHOTS.md`](SHOTS.md) |
-| wants the film assembled, reordered, cut, scored, captioned, previewed or rendered final; an animatic from the storyboards | [`RENDER.md`](RENDER.md) |
+| wants a part worked on: storyboard, frames, takes, the shot's output; a shot duplicated or redone; their own footage cut, built into shots or a shot's output baked into one video | [`SHOTS.md`](SHOTS.md) |
+| wants the film assembled, reordered, cut, scored, captioned, made quieter or louder, previewed or rendered final; an animatic from the storyboards | [`RENDER.md`](RENDER.md) |
 | needs something no library workflow does, wants a custom ComfyUI node, or says "add it to the library" | [`WORKFLOWS.md`](WORKFLOWS.md) |
 
 Before writing any prompt (frame, grid, take, sheet, plate), read, in this order, and where two disagree the later wins:
@@ -266,6 +266,17 @@ Notes:
 
 Leave out a line you have nothing for rather than filling it with guesses, and mark what you infer as a guess. Never put in it the Comfy API key, any other key or token, or the creator's media (pictures, video, sound, a script's full text): name a file by its ref and size instead. Paths into the user's home folder become `~/…`.
 
+## Reading a video
+
+You can't watch a video; a **contact sheet** lets you read one: one picture of its frames in a grid, each cell labelled with its time (`m:ss.s`). Always say "contact sheet", never "sheet" alone (a sheet is a subject's asset role). Make one whenever you need to know what a video shows: the creator's footage, a take, a set's clip, or a file on disk.
+
+```bash
+reminiscor-director project contact-sheet <p> asset:walk          # or asset:pack#clips/a.mp4, take:2/3, a name
+reminiscor-director project contact-sheet <p> ~/Downloads/raw.mov # a file on disk: nothing in the project changes
+```
+
+It prints the path of each contact sheet (`paths`) and each cell's time (`contact_sheets[].times`); open the file to look. It is $0, makes no record and no Canvas card, and the same call gives the file made before. The default fits the whole video into 48 cells; choose the frames for the task: `--every S` (a frame every S seconds), `--count N`, `--in S --out S` (one stretch, to look closer), `--scenes` (a frame at each cut, labelled with its start: find where shots begin), `--cols C`. Over 48 cells you get several contact sheets: read them all. Each export also puts one beside every video asset (`assets/<name>/<role>-v<v>/contact-sheet.jpg`).
+
 ## Discarding and deleting
 
 When the creator rejects a result and wants it out of sight ("that's slop, hide it", "get rid of take 2", "drop that grid"), discard it: nothing is deleted, but it leaves the pages and `status`'s lists, and it can't be a new generation's input (`price` FAILs it as `input-discarded`). The creator can also do it with the discard button on the pages.
@@ -292,4 +303,4 @@ Only when the creator asks ("put this one away"), and name the project before do
 
 ## Export and import
 
-`reminiscor-director project export <p> DIR` writes a readable folder of the whole project (records, media, a static viewer), for a backup, for reading, or for the desktop app. `reminiscor-director project import DIR [--as ID]` makes a new project from such a folder, under its own id or `ID`; it never merges.
+`reminiscor-director project export <p> DIR` writes a readable folder of the whole project (records, media, a static viewer, and a contact sheet beside each video asset), for a backup, for reading, or for the desktop app. `reminiscor-director project import DIR [--as ID]` makes a new project from such a folder, under its own id or `ID`; it never merges.
