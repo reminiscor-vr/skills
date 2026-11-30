@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.18 — 2026-11-30
+
+- **The film keeps its takes' frame rate.** The final (and the preview) was always 24 fps, so 30 fps takes lost every fifth frame and runs and pans stuttered. A render now plays at the rate of its clips (the rate that plays longest, when they differ). Set another for the project with `project fps <p> 25`, or for one render with `render --final --fps 30`; `renders` shows each render's rate.
+- **Canvas: a video you add starts bigger.** A new video card was so narrow that the player's controls covered the clip and play was hard to press; it now starts half again as wide. Cards you already sized keep their size.
+
 ## 0.1.17 — 2026-11-30
 
 - **Canvas: a shot's title no longer shows through a card lying on top of it.** When the timeline or another card outside any shot sat over a shot, the shot's title was drawn across its video; the card now covers it.

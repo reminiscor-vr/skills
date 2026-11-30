@@ -109,6 +109,13 @@ reminiscor-director project watermark-color <p> dark       # black; light for wh
 reminiscor-director project render <p> --final
 ```
 
-The final is at the project's resolution (short side at least 1080, 24 fps) with every effect on the list, title cards and watermark (with the AI caption, if on) included. Give the creator the film's path and open the page (the Canvas on the timeline card).
+The final is at the project's resolution (short side at least 1080) with every effect on the list, title cards and watermark (with the AI caption, if on) included. Give the creator the film's path and open the page (the Canvas on the timeline card).
+
+**The frame rate.** A render plays at its clips' own rate (`fps` `source`, the default: the rate that plays longest when the takes differ), so 30 fps takes stay 30 fps. When the creator asks for another (25 for PAL, 24 for a film look), set it for the project, or for one render; `status` shows it as `fps`, each render's record as `timeline.fps`:
+
+```bash
+reminiscor-director project fps <p> 25                     # or 24, 30, 29.97, source
+reminiscor-director project render <p> --final --fps 30    # this render only
+```
 
 `reminiscor-director project renders <p>` lists renders; `renders <p> r7` shows one with its ffmpeg command. A failed render's `error` holds ffmpeg's last lines: fix the timeline or an output and render again.
