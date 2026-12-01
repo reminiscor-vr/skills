@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.25 — 2026-12-01
+
+- **A duplicated shot no longer runs away on the Canvas.** After `shot dup`, both shots show the same takes, and the Canvas got lost between the two copies: the first shot's frame kept growing to the right and the copy kept sliding away, until you closed the Canvas. Each shot's frame now shows the shared takes and grids as cards of its own, which you can move separately, and frames stay where you put them.
+- **The Canvas's lines show which way they run.** Each line between two cards now carries a small arrowhead a short way out of the card it comes from, pointing to the card that was made from it or uses it: a Prompt to its takes, a frame to the take that used it, a reference to its subject, a take to its shot's output. The arrowhead keeps the same size and distance on screen however far you zoom.
+- **See how a take or picture was made.** Everything the director generated (takes, storyboard frames and grids, sheets and plates) has an **i** in its header. Hover it to see the run: model and workflow, settings, cost, when, its id, and what it was made from with exact versions (a Prompt by name and version, with "now v5" if it has moved on since). Click it to keep that as a small window next to the card: select and copy from it, or press Copy; press an input to select its card. Open several to compare two takes.
+
 ## 0.1.24 — 2026-12-01
 
 - **Linux: videos and sounds are taken again.** On Linux, adding an MP4, MOV or WAV to a project was refused as "not an image, video or audio file" whenever the machine had its own ffmpeg: the program kept that ffmpeg from starting. It now reads them as on Mac and Windows. And if ffmpeg itself cannot run, the director now says so, with ffmpeg's own reason (also in `app.log`), instead of blaming your file.
