@@ -30,6 +30,7 @@ The first call downloads the program and runs `setup`, which installs ComfyUI, t
 | `ping` | runs one free workflow: the check that everything works |
 | `node add|list|remove` | the creator's own ComfyUI node packs ([`WORKFLOWS.md`](WORKFLOWS.md) § Node packs) |
 | `theme list|show|set|add|check|remove` | the pages' look, for every project (§ The pages' look) |
+| `guide pipeline` | the guide to a template for Reminiscor's site, when this build has it (§ A template for the site) |
 | `project <action> …` | everything on a project: the rest of this skill |
 
 ### The license
@@ -338,3 +339,7 @@ A theme loads nothing: no `@import`, no `url()` but `data:`, so fonts are the sy
 ## Export and import
 
 `reminiscor-director project export <p> DIR` writes a readable folder of the whole project (records, media, a static viewer, and a contact sheet beside each video asset), for a backup, for reading, or for the desktop app. `reminiscor-director project import DIR [--as ID]` makes a new project from such a folder, under its own id or `ID`; it never merges.
+
+## A template for the site
+
+When the creator wants a finished project made into a template for Reminiscor's site (a style customers can order), run `reminiscor-director guide pipeline` and follow what it prints. If it says this build has no such guide, tell the creator this program can't do it and that Reminiscor can.

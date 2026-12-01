@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.22 — 2026-12-01
+
+- **One engine makes your films.** Renders now go through the same video engine as the rest of Reminiscor's video work, so a fix or a new effect there reaches your films too. Your films come out exactly as before: all 64 saved renders in 8 projects were checked and came out identical. Nothing changes in how you ask for a render.
+
 ## 0.1.21 — 2026-11-30
 
 - **Design.** Ask Claude for another look of the pages ("darker", "gothic", "like a film noir") and the Canvas and the project pages change at once, for every project. "Back to the usual look" brings today's design back.
