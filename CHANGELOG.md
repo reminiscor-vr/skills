@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.23 — 2026-12-01
+
+- **The Canvas on your phone.** Open a project's Canvas on a phone or tablet, upright or on its side, to look through it while Claude works: one finger moves around, two fingers pinch to zoom, a tap selects a card (Claude sees what you picked), a double tap zooms to it (on empty canvas: shows everything), a long press opens the menu, and the button bottom left shows everything. Drag a card or a frame by its header to move it, by its corner to resize it. Tap a picture to open it full size; ▶ plays a take or a render full width, with sound. The menu now also arranges by links (the whole canvas, a shot, or the cards you picked), on the phone and on the computer. To reach it from the phone, put both on the same Tailscale network and run `tailscale serve --bg 8765` on the computer: the Canvas is then at your computer's Tailscale address, for your own devices only.
+
 ## 0.1.22 — 2026-12-01
 
 - **One engine makes your films.** Renders now go through the same video engine as the rest of Reminiscor's video work, so a fix or a new effect there reaches your films too. Your films come out exactly as before: all 64 saved renders in 8 projects were checked and came out identical. Nothing changes in how you ask for a render.
