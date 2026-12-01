@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.24 — 2026-12-01
+
+- **Linux: videos and sounds are taken again.** On Linux, adding an MP4, MOV or WAV to a project was refused as "not an image, video or audio file" whenever the machine had its own ffmpeg: the program kept that ffmpeg from starting. It now reads them as on Mac and Windows. And if ffmpeg itself cannot run, the director now says so, with ffmpeg's own reason (also in `app.log`), instead of blaming your file.
+
 ## 0.1.23 — 2026-12-01
 
 - **The Canvas on your phone.** Open a project's Canvas on a phone or tablet, upright or on its side, to look through it while Claude works: one finger moves around, two fingers pinch to zoom, a tap selects a card (Claude sees what you picked), a double tap zooms to it (on empty canvas: shows everything), a long press opens the menu, and the button bottom left shows everything. Drag a card or a frame by its header to move it, by its corner to resize it. Tap a picture to open it full size; ▶ plays a take or a render full width, with sound. The menu now also arranges by links (the whole canvas, a shot, or the cards you picked), on the phone and on the computer. To reach it from the phone, put both on the same Tailscale network and run `tailscale serve --bg 8765` on the computer: the Canvas is then at your computer's Tailscale address, for your own devices only.
