@@ -29,6 +29,7 @@ The first call downloads the program and runs `setup`, which installs ComfyUI, t
 | `status` | what runs and where, the data folder, the prompt skill (`prompts`) |
 | `ping` | runs one free workflow: the check that everything works |
 | `node add|list|remove` | the creator's own ComfyUI node packs ([`WORKFLOWS.md`](WORKFLOWS.md) § Node packs) |
+| `plugin list|guide|add|config|price|run|workflow|remove` | plugins: abilities the director doesn't have, with their own instructions (§ Plugins) |
 | `theme list|show|set|add|check|remove` | the pages' look, for every project (§ The pages' look) |
 | `guide pipeline` | the guide to a template for Reminiscor's site, when this build has it (§ A template for the site) |
 | `project <action> …` | everything on a project: the rest of this skill |
@@ -169,6 +170,7 @@ The creator's words map to the files below. Read the file before you act on its 
 | tells a story, hands over files, corrects the script or facts | [`SCRIPT.md`](SCRIPT.md) |
 | wants a part worked on: storyboard, frames, takes, the shot's output; a shot duplicated or redone; their own footage cut, built into shots or a shot's output baked into one video | [`SHOTS.md`](SHOTS.md) |
 | wants the film assembled, reordered, cut, scored, captioned, made quieter or louder, previewed or rendered final; an animatic from the storyboards | [`RENDER.md`](RENDER.md) |
+| wants a watermark on one take, video or film without a final; posters (stills) of a video; their edit from DaVinci Resolve (`.otio`) rebuilt with the project's takes | [`RENDER.md`](RENDER.md) § 4 |
 | needs something no library workflow does, wants a custom ComfyUI node, or says "add it to the library" | [`WORKFLOWS.md`](WORKFLOWS.md) |
 | asks to check continuity, find slop, the cringe or what's wrong (in a frame, a take, a shot, the film) | [`CHECK.md`](CHECK.md) |
 
@@ -339,6 +341,17 @@ A theme loads nothing: no `@import`, no `url()` but `data:`, so fonts are the sy
 ## Export and import
 
 `reminiscor-director project export <p> DIR` writes a readable folder of the whole project (records, media, a static viewer, and a contact sheet beside each video asset), for a backup, for reading, or for the desktop app. `reminiscor-director project import DIR [--as ID]` makes a new project from such a folder, under its own id or `ID`; it never merges.
+
+## Plugins
+
+When the creator asks for something the director can't do (music from their own samples, for example), run `reminiscor-director plugin list`, and before using a plugin read `reminiscor-director plugin guide <name>` and follow it. To add one the creator names: `plugin add <owner/repo>`, or `plugin add <owner/repo>/<folder>` for a plugin in a folder of a repo (Reminiscor's own are in `reminiscor-vr/reminiscor-director-contrib/plugins/<name>`).
+
+- **Trust is the creator's, on the plugins page.** Anyone can make a plugin, and it runs its own code on their computer at their own risk. A new or updated plugin doesn't run until the creator ticks Trusted on its card at `/plugins`: send them the link and say that in a sentence. Never tick it for them or look for a way around the page. The creator deletes a plugin or a node pack there too (Delete on its card); you can with `plugin remove` or `node remove` when they ask.
+- **Secrets only on that page.** A plugin's own API keys are typed there; if the creator pastes one into the chat, don't use it, and tell them where it goes. Other settings: `plugin config <name> key=value`.
+- **Paid commands work like generations:** `plugin price`, the Run card, and `plugin run … --priced <id>` only after the creator's yes (§ Run cards and asking).
+- **Inputs from the project, so the Canvas shows what was made from what.** Add the creator's files to the project first (`project add`), then give them to a plugin as `asset:<name>` (`--tracks asset:drums`, with `--project`); the plugin gets each as a file named after the asset. The asset the run makes records the plugin, command, settings and every input, and the Canvas draws a line from each input to it, with the run in its ⓘ. A path from the disk works too, but it has no card to draw a line from.
+- `plugin run <name> <command> --<input> <value> … --project <p>` puts the files it makes into the project as assets, named after the plugin and its first input file (`sampler_drums` from `drums.mid`); a run on the same file again is that asset's next version. `--asset-name <name>` names it yourself: give one when the creator calls the piece something (`chase_theme`).
+- **ComfyUI workflows of a plugin** (`plugin list` shows them under `comfy`): `plugin workflow <name> <workflow> --project <p>` adds it to the project as `<name>-<workflow>`; then use that name as a spec's `workflow` and price, show the Run card and gen as for any workflow. If it says ComfyUI must restart, ask the creator before `stop` and `start`; if a node failed to load, tell the creator what the log line says and don't work around it.
 
 ## A template for the site
 

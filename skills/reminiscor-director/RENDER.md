@@ -155,3 +155,39 @@ reminiscor-director project render <p> --final --fps 30    # this render only
 ```
 
 `reminiscor-director project renders <p>` lists renders; `renders <p> r7` shows one with its ffmpeg command. `renders <p> r7 --save DIR` copies its film into the folder `DIR` as `<project>.<shots>.<lang>.007.mp4` (with `.480p` and such after the number when it departs from the usual), the name the save button on the Canvas's timeline player gives it too (it opens the app's own Save window, where the creator picks the folder): do it when the creator wants the film as a file in a folder they name. A failed render's `error` holds ffmpeg's last lines: fix the timeline or an output and render again.
+
+## 4. Outside the timeline
+
+Three of video_tools' own tools (the same code Reminiscor's batch pipeline runs) work on one video of the project, with no timeline and no final. Each is $0. A source is a ref (`asset:KEY`, `take:2/3`, a render `r7`, a name) or a video file on disk.
+
+**A watermark on one video.** The logo and the caption, drawn exactly as a final draws them, onto a take, an asset, a render or a file, as a new `source` asset `<name>-wm`. The caption and colour are the project's (§ 3) unless the creator asks otherwise:
+
+```bash
+reminiscor-director project watermark <p> take:3/1                       # the project's caption and colour
+reminiscor-director project watermark <p> take:3/1 --caption cz --color dark
+reminiscor-director project watermark <p> ~/Movies/clip.mp4 --caption none   # the logo alone
+```
+
+A whole film still gets its watermark from the timeline (`watermark` effect, final render); this is for a single video.
+
+**Posters.** A still every `--every S` seconds (2), short side `--size PX` (1080), `.jpg` by default; they go under the data folder's `outputs/posters/`, no record. Give the creator the folder; open one to choose with them.
+
+```bash
+reminiscor-director project posters <p> r7 --every 1
+```
+
+**An edit from DaVinci Resolve.** When the creator hands an `.otio` (File › Export › Timeline › OpenTimelineIO), first list what it uses:
+
+```bash
+reminiscor-director project otio <p> ~/Desktop/autumn.otio
+```
+
+It prints the edit's length and rate, each source file it shows (`needs N s of it`: the longest stretch any of its clips takes from that source) and the visible pieces, all video tracks combined (the top one wins). Propose a take, asset or render for every visible source, by what each piece shows and how long it needs (a shorter clip turns transparent where it runs out, or is cut), and say it as a list. On the creator's yes, check, then build:
+
+```bash
+reminiscor-director project otio <p> autumn.otio --map "Video 65.mp4=take:2/1" --map "ComfyUI_00098_.mp4=take:3/2" … --check
+reminiscor-director project otio <p> autumn.otio --map … [--audio clips] [--size 1080x1920]
+```
+
+`--check` changes nothing and prints each piece with its clip and every warning (mixed sizes or rates, clips that run short, Resolve settings it doesn't draw: keyframes take their static value, Dynamic Zoom and Retime are ignored); say the warnings. The build keeps each piece's in-point and length and its Transform and Cropping from Resolve, at the first clip's size unless `--size`; sound is off unless `--audio clips` (each piece's own sound, hard cuts). The film is a new `source` asset named after the `.otio`: give its ref, and it can go into a shot or on the timeline like any asset.
+

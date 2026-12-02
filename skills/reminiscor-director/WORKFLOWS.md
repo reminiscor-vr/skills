@@ -28,7 +28,12 @@ reminiscor-director node list                                            # setup
 reminiscor-director node remove <name>
 ```
 
-`add` fetches it, installs its Python requirements into ComfyUI's environment and pins the commit. ComfyUI loads it after a restart: `reminiscor-director stop`, then `start` (it says when one is needed). Check the node classes in `/object_info` afterwards, and tell the creator which pack was added and why. A node the creator wants made from scratch is written as a pack of its own in that folder; read [`NODES.md`](NODES.md) before writing any node. One that proves useful to everyone goes to `reminiscor-vr/comfy-nodes` in a PR, which the dev reviews.
+A node pack runs its own code inside ComfyUI, at the creator's own risk, so it goes in two steps:
+
+1. `node add` fetches it at one commit into a waiting folder ComfyUI never loads, and says so. Tell the creator in a sentence which pack and why, and send them to the Plugins page (`/plugins`), where they read its card and tick Trusted, or delete it. Never tick it for them.
+2. After their yes, run the same `node add` again: it installs the pack, pinned to that commit. An update (another commit) asks again.
+
+It refuses a pack whose Python packages would change any of ComfyUI's (torch, numpy, another node's), naming them: don't work around that; tell the creator, and look for another pack or a commit that fits. It never replaces a pack a plugin installed. ComfyUI loads a new pack after a restart: `reminiscor-director stop`, then `start` (it says when one is needed). Then `node list` says whether ComfyUI loaded it, or the log line saying why not; check the node classes in `/object_info` too. A node the creator wants made from scratch is written as a pack of its own in that folder; read [`NODES.md`](NODES.md) before writing any node. One that proves useful to everyone goes to `reminiscor-vr/comfy-nodes` in a PR, which the dev reviews.
 
 ## "Add it to the library"
 

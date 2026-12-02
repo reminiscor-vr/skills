@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.26 — 2026-12-02
+
+- **Plugins.** A plugin adds something new to the director, such as a tool or ComfyUI nodes and workflows. Ours are in [reminiscor-director-contrib](https://github.com/reminiscor-vr/reminiscor-director-contrib), starting with the sampler: it turns your own sounds and a beat or MIDI file into music, no AI. Plugins run on your computer at your own risk, so each one waits until you tick Trusted on the new Plugins page (`/plugins`), and again after an update. Its settings and keys go there too, never into the chat, and paid runs still ask you first. Node packs Claude adds work the same way, and are refused if they would change ComfyUI itself. What a plugin makes from your project's files is drawn on the Canvas with lines from each of them, and its i says which plugin made it and how. A JSON, TOML or CSV file on the Canvas shows its text, laid out to read, instead of its file name. A plugin can also draw its own files on the Canvas: the sampler shows a score as a piano roll.
+- **Your DaVinci Resolve edit, rebuilt with your takes.** Hand Claude an edit exported from Resolve as `.otio`: it lists the clips the edit uses, proposes a take for each, and rebuilds the edit with them, keeping each cut's timing, the tracks laid over each other, and the Transform and Cropping you set in Resolve. The film lands in the project as a new video.
+- **A watermark on a single take.** Ask for the logo and the "made with AI" caption on one take, video or render, without assembling a final: it is drawn exactly as on a final, in the project's words and colour or others you name, and comes back as a new video in the project.
+- **Posters.** Ask for stills from a take or a film, one every few seconds, at 1080 px on the short side, to pick a poster from.
+- **A project opens on its Canvas.** Clicking a project in the projects list now takes you straight to its Canvas. The page view is still one click away: **Page view** at the top of the Canvas.
+
 ## 0.1.25 — 2026-12-01
 
 - **A duplicated shot no longer runs away on the Canvas.** After `shot dup`, both shots show the same takes, and the Canvas got lost between the two copies: the first shot's frame kept growing to the right and the copy kept sliding away, until you closed the Canvas. Each shot's frame now shows the shared takes and grids as cards of its own, which you can move separately, and frames stay where you put them.
