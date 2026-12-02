@@ -169,5 +169,7 @@ fi
 if [ -z "$current" ] || older "$current" "$VERSION"; then
     install "$VERSION"
     current=$VERSION
+    # Installing ran setup: when that is what was asked, it is done.
+    if [ "$#" -eq 1 ] && [ "$1" = setup ]; then exit 0; fi
 fi
 exec "$(exe_of "$current")" "$@"
