@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 — 2026-12-05
+
+- **`guide pipeline` is gone.** Turning a finished project into a template for Reminiscor's site is now a separate plugin, which Reminiscor gives to the people who make templates. Without it, Claude tells you that Reminiscor can do it.
+
 ## 0.3.0 — 2026-12-05
 
 - **One picture straight from a prompt.** For a reference, a moodboard or a single still, Claude no longer has to write a script, fixed facts, a shot and a storyboard panel first: a project and a prompt are enough. The picture lands on the Canvas as an asset of its own; asking again with the same name makes its next version. Use it later in a storyboard frame or a take, or drop it into a subject's frame to make it that subject's reference.
