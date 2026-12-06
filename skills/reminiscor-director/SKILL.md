@@ -1,6 +1,6 @@
 ---
 name: reminiscor-director
-description: Make a film with Seedance 2.5 from a creator's story and files, as a project in the reminiscor-director program on this machine: a script, then shots storyboarded and generated as takes, then a timeline rendered into the film. Use when the creator wants a film made from a story, wants a project's script, shots, takes or render continued or changed, or wants the director set up, started, checked or updated.
+description: Make a film with Seedance 2.5 from a creator's story and files, as a project in the reminiscor-director program on this machine: a script, then shots storyboarded and generated as takes, then a timeline rendered into the film; or another kind of project from a recipe (photos, a reel, an edit of their videos). Use when the creator wants a film made from a story, names a kind of work to make (photos, a reel, a cut of their footage), wants a project's script, shots, takes or render continued or changed, or wants the director set up, started, checked or updated.
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/reminiscor-director *)
 license: Apache-2.0
 compatibility: Requires the proprietary reminiscor-director CLI (see LICENSE-PROGRAM). Use of the CLI requires a written agreement with Reminiscor.

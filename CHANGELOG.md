@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 — 2026-12-06
+
+- **Projects come in kinds: recipes.** Say what you want to make ("let's make photos", "a reel, auto", "cut these videos") and Claude starts the project with a recipe that fits: its own steps in order, and the Canvas hints the next one, the way a film's do. A film is still the default, and every project you have is one. `free` is a project with no steps at all: Claude just does what you ask. More recipes come as plugins. Each works in a mode, like a camera: **auto** (Claude asks only the brief and decides the rest, stopping only at the Run card), **default** (it asks the key questions) or **manual** (it asks at every step).
+- **The check plugin is now called `slop-check`.** It is the one that finds slop and what's wrong in a take or a frame. Your slides keep their place on the Canvas: they are now in a **Slop check** group, and the old `check` plugin is taken away when the program updates.
+- **A plugin can read back a document it saved in your project.** When a plugin's input takes a JSON file, Claude can give it a project's JSON document by its name (`asset:cut_2`), such as an edit the `timeline` plugin saved, instead of a path on the disk. The Canvas then draws the line from that document to what the plugin made. Generations still take only pictures, videos and sound.
+
 ## 0.3.1 — 2026-12-05
 
 - **`guide pipeline` is gone.** Turning a finished project into a template for Reminiscor's site is now a separate plugin, which Reminiscor gives to the people who make templates. Without it, Claude tells you that Reminiscor can do it.
