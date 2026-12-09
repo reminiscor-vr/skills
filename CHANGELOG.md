@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3 — 2026-12-09
+
+- **See a plugin working.** While a plugin runs, the Plugins page shows it under **Running now**: which plugin and command, since when, and the last line it wrote to its log, which changes on its own as the plugin goes. So you can tell a long run that is working from one that is stuck. It leaves the list when it ends. Plugins need no change for this.
+
 ## 0.4.2 — 2026-12-09
 
 - **Your films say what they are made of.** After every render Claude now writes the film's details into the file: its title and your name, the project, the program's version, which takes, pictures and sounds it uses, which of them AI made and with which model (Seedance 2.5, GPT Image…), and the standard "made with AI" mark that players and platforms read. Nothing on screen changes and the video isn't re-encoded, so it takes seconds. Claude asks you once for the title and the name to put in, and never writes your prompts or where files are on your computer. `reminiscor-director --version` now says which version you have.
