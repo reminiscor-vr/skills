@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2 — 2026-12-09
+
+- **Your films say what they are made of.** After every render Claude now writes the film's details into the file: its title and your name, the project, the program's version, which takes, pictures and sounds it uses, which of them AI made and with which model (Seedance 2.5, GPT Image…), and the standard "made with AI" mark that players and platforms read. Nothing on screen changes and the video isn't re-encoded, so it takes seconds. Claude asks you once for the title and the name to put in, and never writes your prompts or where files are on your computer. `reminiscor-director --version` now says which version you have.
+- **A render shows how far it is.** While a preview or a final renders, the timeline card on the Canvas says how far along it is ("r7 final: rendering 42%", with a bar) and moves on its own as it goes, so you can tell a long final is working and roughly when it will be done. Claude sees the same while it waits for the render. A finished or failed render looks as before.
+
 ## 0.4.1 — 2026-12-09
 
 - **Big projects' Canvas opens and updates much faster.** A project with many shots and takes used to slow the Canvas down more and more as it grew: with about 2 000 cards it took over 10 seconds to open, and again after every move you made, since the page reloads itself after each change. It now takes about a quarter of a second, and grows only in step with the project. Nothing on the Canvas looks different.
