@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4 — 2026-12-09
+
+- **A shot cut from many pieces stays readable.** On the Canvas, a shot's output card now shows its pieces as rows of stills that keep their size, each with a one-line label ("3 · take 2"); pieces in a row from the same take share a band. When there are more than four, the line above says how many pieces from how many takes and the film's length; hover it for the full list.
+
 ## 0.4.3 — 2026-12-09
 
 - **See a plugin working.** While a plugin runs, the Plugins page shows it under **Running now**: which plugin and command, since when, and the last line it wrote to its log, which changes on its own as the plugin goes. So you can tell a long run that is working from one that is stuck. It leaves the list when it ends. Plugins need no change for this.
