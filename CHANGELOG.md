@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 — 2026-12-09
+
+- **Big projects' Canvas opens and updates much faster.** A project with many shots and takes used to slow the Canvas down more and more as it grew: with about 2 000 cards it took over 10 seconds to open, and again after every move you made, since the page reloads itself after each change. It now takes about a quarter of a second, and grows only in step with the project. Nothing on the Canvas looks different.
+
+- **Small text changes are quicker.** When you ask Claude to change a few words in a Prompt, the script or the fixed facts ("make the dog black", "3 a.m., not 2"), it now changes just those words instead of reading and rewriting the whole text, and checks back only the line it changed. It still saves a new version you can go back to, and if the words it names aren't in the text exactly once, nothing is saved. Bigger rewrites work as before.
+- **Takes with reference videos, and edits, show their exact price again.** The Run card gives the figure Seedance charges, without `≈`, and says how many seconds of reference video it counts (an edit counts its source clip's length twice: once going in, once coming out). Other takes are priced as before.
+
 ## 0.4.0 — 2026-12-08
 
 - **Deleting can be undone: it goes to the trash.** Whatever you delete, on the Canvas or by asking Claude, goes to the project's trash first: it leaves the Canvas and the lists, but nothing is lost. Undo (⌘Z) right after ⌫ brings a card back where it was, and the **Discarded** panel shows what is in the trash, each with Restore. Space is freed only when you empty the trash: with **Empty trash** in that panel (it asks first), or when Claude offers it once your film is done and you say yes. Nothing empties the trash by itself.
