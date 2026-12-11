@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.5 — 2026-12-11
+
+- **Change a film's ratio at any time.** Before, the ratio was fixed once the first picture or take was made, and a film that should also go out upright meant starting a new project. Now you can ask Claude to switch it whenever you like (say, from 16:9 to 9:16). Everything new is made at the new ratio and the film renders at it. What you made before stays, and its card on the Canvas gets an **off ratio** mark: such a take still plays in the film, with black bars at the sides or above and below, and such a storyboard frame has to be drawn again before a take is made from it. Switch back and the marks go away. Character sheets and your own references are not affected.
+
 ## 0.4.4 — 2026-12-09
 
 - **A shot cut from many pieces stays readable.** On the Canvas, a shot's output card now shows its pieces as rows of stills that keep their size, each with a one-line label ("3 · take 2"); pieces in a row from the same take share a band. When there are more than four, the line above says how many pieces from how many takes and the film's length; hover it for the full list.
