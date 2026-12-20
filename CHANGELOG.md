@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.2 — 2026-12-20
+
+- **A Story as prose.** Ask Claude to tell your Story as a text read like a book, a novella or a short story, a chapter per Episode, beside the film or instead of it. A new story skill, **prose-telling**, does it: Claude agrees with you whose eyes it is told through, the tense, the voice and how long a chapter is, outlines each chapter for your yes, and writes it from what the Story holds: the characters, places, beats, scenes and the source text, in the Story's language. Each chapter is kept in the Story, so the landing card shows it and Undo brings the chapter before it back. Say "export" and the chapters become one `.md` file on the Story's Canvas, ready to download. Nothing in the prose reaches the film.
+- **Read a chapter on the Canvas.** Once a chapter is written, the Story's Episode script card gets a **Script | Chapter** switch: Chapter shows each Episode's chapter, its title and text, where the script was, no export needed. It is redrawn as soon as a chapter changes or Undo takes one back.
+- Adding a file as a document now says `document`, not `other`.
+- A `---` between a chapter's parts is now drawn as a break, on the Chapter face and in the book's document card, not as a line of dashes.
+- The Episode script card can be selected: "copy for the chat" and Ask Claude now reach it.
+- When Claude checks, revises or exports a chapter, it now finds the chapter written before it, not an empty one.
+- When Claude creates an Episode's project, a shot is now titled from what the viewer sees, never from the plan's `Sound:` line. The Episode script card shows `Sound:` lines apart from the action, like `Cue:`.
+- A picture a plugin draws for a shot, or a file you give Claude for a shot, now shows in that shot's frame on the Canvas in View too, not among the sources.
+- **Your own storyboard pictures.** A picture you drew elsewhere, or one a plugin drew, can now be a storyboard panel's picture: give Claude the file and say which panel. It becomes the panel's next version and the one shown, marked "added", free, with no generation; the panel's older versions stay. A hand-drawn storyboard no longer says "no picture yet".
+
 ## 0.5.1 — 2026-12-20
 
 - The Story opens to formats beyond a season of short drama (a short film, a social short, a spot): Claude asks for the format with the genre and the platform, writes the `Hook:` and `Cliff:` lines only where the format has them, and the story skills take the rhythm (when the hook lands, how often something changes, the longest speech, when an episode needs a mid hook) from the Story's template. Micro-drama, the default, works as before.
