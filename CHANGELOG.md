@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.4 — 2026-12-25
+
+No notable changes.
+
 ## 0.5.3 — 2026-12-25
 
 - **A safer update of your records.** When an update changes how the program keeps your projects, it first saves a copy of them next to them in the data folder (`director.db.before-v6`, say; the last two are kept), and each change is made whole or not at all. If one fails, your projects stay as they were and the message says where the copy is.
