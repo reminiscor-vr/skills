@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.3 — 2026-12-25
+
+- **A safer update of your records.** When an update changes how the program keeps your projects, it first saves a copy of them next to them in the data folder (`director.db.before-v6`, say; the last two are kept), and each change is made whole or not at all. If one fails, your projects stay as they were and the message says where the copy is.
+- **You see when ComfyUI stops answering.** If ComfyUI goes quiet for about ten seconds while something is generating, your project's Canvas shows a notice saying since when and why, and it goes away by itself as soon as ComfyUI answers again. Your generations aren't lost meanwhile: they wait. Claude sees it too and can start ComfyUI again for you.
+- **Story ideas, only if you want them.** When you start a Story, Claude asks once whether to suggest story ideas. Say yes and it suggests plots, characters and twists as you go; say no and it works from what you tell it, until you ask.
+
 ## 0.5.2 — 2026-12-20
 
 - **A Story as prose.** Ask Claude to tell your Story as a text read like a book, a novella or a short story, a chapter per Episode, beside the film or instead of it. A new story skill, **prose-telling**, does it: Claude agrees with you whose eyes it is told through, the tense, the voice and how long a chapter is, outlines each chapter for your yes, and writes it from what the Story holds: the characters, places, beats, scenes and the source text, in the Story's language. Each chapter is kept in the Story, so the landing card shows it and Undo brings the chapter before it back. Say "export" and the chapters become one `.md` file on the Story's Canvas, ready to download. Nothing in the prose reaches the film.
