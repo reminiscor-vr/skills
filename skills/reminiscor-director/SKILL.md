@@ -18,6 +18,8 @@ Run each command alone, exactly as `"<base directory>/scripts/reminiscor-directo
 
 **The first call** downloads the program and runs `setup`, which installs ComfyUI, torch and ffmpeg: several minutes and a few GB, so run it in the background and tell the creator. Later calls start at once. `reminiscor-director setup` installs or checks everything and is safe to run again.
 
+Only when the creator asks for an install without ComfyUI (for a Story or prose, their own drawings or an edit of their own videos), make the first call `reminiscor-director setup --no-comfy`: the same, without ComfyUI and torch. Later `setup` and `update` keep that choice. Never offer it on your own.
+
 ## The guide
 
 Before working, run `reminiscor-director guide` and follow it: it is everything else this skill used to say (the creator, projects, shots, generations, Run cards, renders), and it names its topics (`reminiscor-director guide render`, `guide shots`, …), which you read when it says to. After the chat is summarized, read it again.
@@ -29,7 +31,8 @@ When `reminiscor-director guide` answers with a usage error (an older program kn
 ## The program won't run
 
 - **Exit 3**: the license is not accepted (§ The license). Nothing runs before it, `guide` included.
-- **Exit 2**: the app isn't running. Run `reminiscor-director start` (it starts ComfyUI and the app, about a minute the first time) and retry; when it fails, read the log it names and say in one sentence what is wrong.
+- **Exit 2**: the app isn't running. Run `reminiscor-director start` (it starts the app, and ComfyUI when it is installed, about a minute the first time) and retry; when it fails, read the log it names and say in one sentence what is wrong.
+- **A refusal with `"state"` in its JSON** is about ComfyUI; go by that field, not the words. `"down"`: ComfyUI is installed and not running: run `reminiscor-director start` and retry. `"absent"`: ComfyUI is not installed. Tell the creator that what they asked for needs it, and that installing it takes several minutes and about 5 GB; only on their yes, run `reminiscor-director setup --comfy` in the background, then `reminiscor-director start` (the app needs no restart), and retry.
 - **The first call or `setup` fails** (no network, no space, a download refused): say in one plain sentence what it printed, and run `reminiscor-director setup` again once the cause is fixed; it fetches only what is missing.
 
 ## The license

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 — 2026-12-31
+
+- **Install the director without ComfyUI, if you ask for it.** ComfyUI and what it needs take several minutes and about 5 GB to install. If you only write Stories and prose, draw your own pictures or edit your own videos, tell Claude to install the director without ComfyUI: everything else is there, and later updates keep it that way.
+- **Add ComfyUI later.** When you want something that needs ComfyUI in an install without it, Claude tells you beforehand what installing it takes, and installs it on your yes, with no restart. A plugin's ComfyUI parts come in at its next use.
+- **Still takes without ComfyUI.** A still take (a picture held on screen, with an optional zoom or pan) is made by the program itself, so it, the animatic and renders work without ComfyUI, and while ComfyUI isn't running.
+- **Clearer messages about ComfyUI.** When something needs ComfyUI, the message says whether it isn't installed (and how to install it) or isn't running (and how to start it). `status` and `start` say "not installed" instead of failing, and plugins with ComfyUI parts install without it, those parts marked as needing it.
+- **Edit your chapters in Claude Docs.** Where Claude has Claude Docs, ask it to open your Story's prose in a document: a tab per chapter, the whole book in one tab, or continuous text. Read it, edit it and comment on it there; every time Claude touches the Story it takes your edits in first, as one step Undo can take back, and sends the Story's changes to the document. A paragraph changed on both sides is never overwritten: Claude shows you both and asks which stays. Comments stay in the document; Claude tells you how many are new, and turns them into the Story's findings only when you ask. The Episode script card's Chapter face links to each chapter in the document, and `story show` names it.
+- The story skills that read what an Episode holds beside its script (its chapter, its handoff, what the viewer knows) now read it from the Episode itself, so a chapter to check or export, or a brief's notes, are found every time.
+
 ## 0.5.4 — 2026-12-25
 
 No notable changes.
