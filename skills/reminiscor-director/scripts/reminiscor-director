@@ -17,7 +17,9 @@
 # first version is the latest.
 #
 # Every install stops what the old program runs, runs `setup` (which installs
-# only what changed, such as a new ComfyUI commit) and starts it again. The
+# only what changed, such as a new ComfyUI commit) and starts it again. When
+# this script is called as `setup ...`, that call is the install's setup, with
+# its own arguments, run once. The
 # data folder (records, database, media, ComfyUI's models) is the program's
 # own, elsewhere, and is never touched here.
 #
@@ -103,8 +105,12 @@ fetch() {
 }
 
 # Install version $1 in place of the current one, keeping what runs running.
+# The rest, when given, is the setup command to run (default: `setup`).
 install() {
     local version=$1 old running="" new status
+    shift
+    local setup=(setup)
+    [ $# -gt 0 ] && setup=("$@")
     old=$(installed)
     fetch "$version"
     # Captured first: grep -q quits at the first match, and under pipefail
@@ -120,7 +126,7 @@ install() {
     find "$base" -mindepth 1 -maxdepth 1 -type d ! -name "$version" -exec rm -rf {} +
     log "installed reminiscor-director $version${old:+ (was $old)}"
     new=$(exe_of "$version")
-    "$new" setup >&2 || die "setup failed; run it again: $0 setup"
+    "$new" "${setup[@]}" >&2 || die "setup failed; run it again: $0 ${setup[*]}"
     if [ -n "$running" ]; then
         "$new" start >&2 || die "could not start it again: $0 start"
     fi
@@ -167,6 +173,11 @@ if [ "${1:-}" = update ]; then
 fi
 
 if [ -z "$current" ] || older "$current" "$VERSION"; then
+    if [ "${1:-}" = setup ]; then
+        # This call's setup, with its arguments, is the install's own.
+        install "$VERSION" "$@"
+        exit 0
+    fi
     install "$VERSION"
     current=$VERSION
 fi
