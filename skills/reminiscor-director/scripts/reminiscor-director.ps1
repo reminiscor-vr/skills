@@ -10,8 +10,9 @@
 # used on the same machine: the program from this repo's Releases (checked
 # against SHA256SUMS) into %USERPROFILE%\reminiscor-director\program, $Version
 # below as the lowest version this plugin works with. Every install stops what
-# the old program runs, runs `setup` and starts it again. The data folder is
-# the program's own, elsewhere, and is never touched here.
+# the old program runs, runs `setup` and starts it again; called as `setup ...`,
+# that call is the install's setup, with its own arguments, run once. The data
+# folder is the program's own, elsewhere, and is never touched here.
 #
 # Overrides: REMINISCOR_DIRECTOR_PROGRAM, REMINISCOR_DIRECTOR_HOME,
 # REMINISCOR_DIRECTOR_RELEASES and REMINISCOR_DIRECTOR_CHANGELOG, as in the
@@ -113,7 +114,8 @@ function Invoke-Program([string]$Exe, [string[]]$Arguments) {
 }
 
 # Install version $V in place of the current one, keeping what runs running.
-function Install-Version([string]$V) {
+# $Setup is the setup command to run.
+function Install-Version([string]$V, [string[]]$Setup = @('setup')) {
     $old = Get-Installed
     Get-Program $V
     $running = $false
@@ -135,7 +137,7 @@ function Install-Version([string]$V) {
     if ($old) { $was = " (was $old)" }
     Log "installed reminiscor-director $V$was"
     $new = Exe-Of $V
-    if ((Invoke-Program $new @('setup')) -ne 0) { Die "setup failed; run it again: $Self setup" }
+    if ((Invoke-Program $new $Setup) -ne 0) { Die "setup failed; run it again: $Self $($Setup -join ' ')" }
     if ($running) {
         if ((Invoke-Program $new @('start')) -ne 0) { Die "could not start it again: $Self start" }
     }
@@ -190,6 +192,12 @@ try {
     }
 
     if (-not $current -or (Test-Older $current $Version)) {
+        if ($args.Count -gt 0 -and $args[0] -eq 'setup') {
+            # This call's setup, with its arguments, is the install's own.
+            [string[]]$setupArgs = $args
+            Install-Version $Version $setupArgs
+            exit 0
+        }
         Install-Version $Version
         $current = $Version
     }
